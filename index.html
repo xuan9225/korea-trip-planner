@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>韓國旅遊儀表板｜景點交叉分析與行程規劃｜首爾・釜山・濟州</title>
-<meta name="description" content="為台灣旅客設計的韓國自由行儀表板：14 個韓國知名景點真實照片，以地區、主題、月份、預算、停留時數、適合族群交叉篩選分析，圖表即時連動，再把景點排進 1–10 天行程規劃器估算費用。">
+<title>韓國旅遊行程規劃｜首爾・釜山・濟州熱門景點自由行攻略</title>
+<meta name="description" content="為台灣旅客設計的韓國自由行網站：14 個韓國知名景點真實照片、地區與主題篩選、3/5/7 天推薦路線，以及可排序、估算費用的免費行程規劃器；另有景點交叉分析儀表板與後臺管理儀表板。">
 <meta name="keywords" content="韓國旅遊,韓國自由行,首爾景點,釜山景點,濟州島,景福宮,行程規劃,韓國行程,旅遊儀表板">
 <meta property="og:type" content="website">
-<meta property="og:title" content="韓國旅遊儀表板｜用數據挑景點，排成你的韓國之旅">
-<meta property="og:description" content="14 個韓國知名景點交叉分析儀表板：多維篩選、圖表連動、自動洞察與免費行程規劃器，為台灣旅客設計。">
+<meta property="og:title" content="韓國漫遊｜景點、交叉分析與行程規劃一次搞定">
+<meta property="og:description" content="14 個韓國知名景點真實照片、推薦路線與免費行程規劃器，另有交叉分析儀表板，為台灣旅客設計。">
 <meta property="og:image" content="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Front_view_of_the_Imperial_Throne_Hall_Geunjeongjeon_at_Gyeongbokgung_Palace_with_blue_sky_in_Seoul.jpg/1280px-Front_view_of_the_Imperial_Throne_Hall_Geunjeongjeon_at_Gyeongbokgung_Palace_with_blue_sky_in_Seoul.jpg">
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
@@ -17,29 +17,145 @@
 </head>
 <body>
 <header class="site-header" id="top">
-  <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span><span>韓國漫遊<small>KOREA TRIP DASHBOARD</small></span></a>
-  <nav class="main-nav" aria-label="主要導覽">
-    <a href="#dashboard">分析儀表板</a><a href="#explore">景點清單</a><a href="#routes">推薦路線</a><a href="#planner">行程規劃</a><a href="#tips">旅遊提醒</a>
+  <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true"></span><span>韓國漫遊<small>KOREA TRIP PLANNER</small></span></a>
+  <nav class="main-nav view-nav" aria-label="檢視模式切換">
+    <a href="#home" data-view-link="home">前台網站</a>
+    <a href="#dashboard" data-view-link="dashboard">資料分析儀表板</a>
+    <a href="#admin" data-view-link="admin">後臺管理</a>
   </nav>
   <a class="btn btn-small btn-primary nav-cta" href="#planner">開始規劃</a>
 </header>
 
-<section class="hero hero-compact">
+<main>
+<!-- ============================================================
+     檢視一：前台網站（最一開始的網站內容）
+     ============================================================ -->
+<div class="view" id="view-home">
+<section class="hero">
   <div class="hero-bg" role="img" aria-label="首爾景福宮勤政殿"></div>
   <div class="hero-overlay"></div>
   <div class="hero-content">
-    <p class="eyebrow">TAIWAN → KOREA ・ 自由行數據儀表板</p>
-    <h1>用數據挑景點，<br>排成你的韓國之旅</h1>
-    <p class="hero-sub">14 個必訪景點，依地區、主題、月份、預算與適合族群交叉分析。點任何圖表就能篩選，所有指標即時連動，挑好直接排進行程。</p>
+    <p class="eyebrow">TAIWAN → KOREA ・ 自由行攻略</p>
+    <h1>韓國最美的地方，<br>一次排進你的行程</h1>
+    <p class="hero-sub">從首爾古宮、釜山海岸到濟州火山島，14 個必訪景點真實照片與實用資訊，挑喜歡的加入規劃器，輕鬆排好 1–10 天韓國之旅。</p>
     <div class="hero-actions">
-      <a class="btn btn-primary btn-large" href="#dashboard">開啟分析儀表板</a>
+      <a class="btn btn-primary btn-large" href="#explore-front">探索熱門景點</a>
       <a class="btn btn-ghost btn-large" href="#routes">看 3／5／7 天推薦路線</a>
     </div>
+    <ul class="hero-stats">
+      <li><strong id="heroSpotCount">14</strong><span>精選景點</span></li>
+      <li><strong id="heroRegionCount">7</strong><span>涵蓋地區</span></li>
+      <li><strong>3</strong><span>條推薦路線</span></li>
+      <li><strong>免費</strong><span>行程規劃器</span></li>
+    </ul>
   </div>
 </section>
 
-<main>
-<!-- ============ 儀表板 ============ -->
+<section class="section" id="hot">
+  <div class="section-head">
+    <p class="eyebrow dark">HOT SPOTS</p>
+    <h2>熱門景點</h2>
+    <p>台灣旅客最愛的韓國經典，第一次去先從這些開始。</p>
+  </div>
+  <div class="hot-grid" id="hotGrid"></div>
+</section>
+
+<section class="section section-alt" id="explore-front">
+  <div class="section-head">
+    <p class="eyebrow dark">EXPLORE</p>
+    <h2>景點探索</h2>
+    <p>依地區、主題或關鍵字找景點，點「加入行程」就能排進規劃器。想用數據交叉分析？切換到<a href="#dashboard">資料分析儀表板</a>。</p>
+  </div>
+  <div class="filters">
+    <label>地區
+      <select id="frontRegion"></select>
+    </label>
+    <label>主題
+      <select id="frontTheme"></select>
+    </label>
+    <label class="search-box">關鍵字搜尋
+      <input type="search" id="frontSearch" placeholder="搜尋景點、城市、韓文名…">
+    </label>
+    <label>排序
+      <select id="frontSort">
+        <option value="pop">熱門度高 → 低</option>
+        <option value="costAsc">門票低 → 高</option>
+        <option value="costDesc">門票高 → 低</option>
+        <option value="hoursAsc">停留短 → 長</option>
+        <option value="hoursDesc">停留長 → 短</option>
+      </select>
+    </label>
+    <label>加入行程至
+      <select class="target-day" id="frontTargetDay"></select>
+    </label>
+  </div>
+  <p class="result-count" id="frontResultCount" aria-live="polite"></p>
+  <div class="spot-grid" id="frontSpotGrid"></div>
+  <p class="empty-state" id="frontEmptyState" hidden>找不到符合的景點，試著換個關鍵字或清除篩選。</p>
+</section>
+
+<section class="section" id="routes">
+  <div class="section-head">
+    <p class="eyebrow dark">RECOMMENDED ROUTES</p>
+    <h2>推薦路線</h2>
+    <p>沒時間從零開始？一鍵載入經典路線，再依你的步調微調。</p>
+  </div>
+  <div class="route-grid" id="routeGrid"></div>
+</section>
+
+<section class="section section-planner" id="planner">
+  <div class="section-head light">
+    <p class="eyebrow">TRIP PLANNER</p>
+    <h2>我的韓國行程規劃器</h2>
+    <p>選擇天數，把景點分配到每一天。行程會自動存在這台裝置，下次打開還在。</p>
+  </div>
+  <div class="planner-toolbar">
+    <label>旅遊天數
+      <select id="daysSelect"></select>
+    </label>
+    <div class="planner-summary" id="plannerSummary" aria-live="polite"></div>
+    <div class="planner-actions">
+      <button class="btn btn-light" id="exportBtn" type="button">下載行程文字檔</button>
+      <button class="btn btn-light" id="printBtn" type="button">列印行程</button>
+      <button class="btn btn-danger-ghost" id="clearBtn" type="button">清空行程</button>
+    </div>
+  </div>
+  <div class="dash-panel planner-analysis">
+    <h3>行程分析</h3>
+    <div class="kpi-grid kpi-grid-dark" id="plannerKpis"></div>
+    <p class="chart-note light-note">每日門票費用（紅）與停留時數（綠）</p>
+    <div id="plannerChart"></div>
+  </div>
+  <div class="days-grid" id="daysGrid"></div>
+  <p class="planner-note">費用為景點門票概估（韓元），不含交通、住宿與餐飲，僅供預算參考，出發前請查官方資訊。</p>
+</section>
+
+<section class="section" id="tips">
+  <div class="section-head">
+    <p class="eyebrow dark">TRAVEL TIPS</p>
+    <h2>出發前小提醒</h2>
+    <p>第一次韓國自由行，先把這四件事搞定，旅程順暢一半。</p>
+  </div>
+  <div class="tips-grid">
+    <article class="tip-card"><span class="tip-icon">🚇</span><h3>交通卡先買好</h3><p>抵達後在機場或便利商店買 T-money 交通卡，首爾、釜山地鐵與公車都能用，轉乘還有優惠，省去每次買票的麻煩。</p></article>
+    <article class="tip-card"><span class="tip-icon">🌸</span><h3>挑對季節最划算</h3><p>3–4 月賞櫻、10–11 月楓紅是熱門旺季，機票住宿要早訂；想避開人潮與高價，5 月與 9 月天氣舒適、CP 值最高。</p></article>
+    <article class="tip-card"><span class="tip-icon">💳</span><h3>預算這樣抓</h3><p>不含機票住宿，市區自由行每日餐飲交通約抓 6–10 萬韓元；景點門票多數免費或數千韓元，購物另外編列才不會爆表。</p></article>
+    <article class="tip-card"><span class="tip-icon">📱</span><h3>地圖與翻譯先裝好</h3><p>韓國當地以 Naver Map 導航最準，搭配 Papago 翻譯看菜單與站名；出發前先把景點韓文名存好，給司機看最方便。</p></article>
+  </div>
+</section>
+
+<section class="cta-band">
+  <h2>下一趟韓國之旅，從這裡開始排</h2>
+  <p>不用註冊、不用付費，挑好景點就能帶著行程出發；也可以用交叉分析儀表板用數據挑景點。</p>
+  <a class="btn btn-primary btn-large" href="#planner">開始規劃行程</a>
+  <a class="btn btn-large btn-outline" href="#dashboard">開啟分析儀表板</a>
+</section>
+</div><!-- /view-home -->
+
+<!-- ============================================================
+     檢視二：資料分析儀表板（交叉篩選）
+     ============================================================ -->
+<div class="view" id="view-dashboard" hidden>
 <section class="section dashboard" id="dashboard">
   <div class="section-head">
     <p class="eyebrow dark">DASHBOARD ・ CROSSFILTER</p>
@@ -70,7 +186,7 @@
         </select>
       </label>
       <label>加入行程至
-        <select id="targetDay"></select>
+        <select class="target-day" id="targetDay"></select>
       </label>
     </div>
     <p class="active-filters" id="activeFilters" aria-live="polite"></p>
@@ -109,7 +225,6 @@
   <p class="dash-disclaimer">熱門度、交通便利度、適合月份與族群為編輯概估評分，門票與停留時數為概估參考，出發前請查官方資訊。</p>
 </section>
 
-<!-- ============ 景點清單 ============ -->
 <section class="section section-alt" id="explore">
   <div class="section-head">
     <p class="eyebrow dark">FILTERED SPOTS</p>
@@ -120,65 +235,131 @@
   <div class="spot-grid" id="spotGrid"></div>
   <p class="empty-state" id="emptyState" hidden>找不到符合的景點，試著放寬條件或清除全部篩選。</p>
 </section>
+</div><!-- /view-dashboard -->
 
-<!-- ============ 推薦路線 ============ -->
-<section class="section" id="routes">
+<!-- ============================================================
+     檢視三：後臺管理儀表板
+     ============================================================ -->
+<div class="view" id="view-admin" hidden>
+<section class="section admin" id="admin">
   <div class="section-head">
-    <p class="eyebrow dark">RECOMMENDED ROUTES</p>
-    <h2>推薦路線</h2>
-    <p>沒時間從零開始？一鍵載入經典路線，再依你的步調微調。</p>
+    <p class="eyebrow dark">ADMIN DASHBOARD</p>
+    <h2>後臺管理儀表板</h2>
+    <p>用儀表板方式管理景點內容：KPI、內容分析圖表、資料品質檢查與景點管理表格，編輯即時反映到前台網站與分析儀表板。</p>
   </div>
-  <div class="route-grid" id="routeGrid"></div>
-</section>
 
-<!-- ============ 行程規劃器 ============ -->
-<section class="section section-planner" id="planner">
-  <div class="section-head light">
-    <p class="eyebrow">TRIP PLANNER</p>
-    <h2>我的韓國行程規劃器</h2>
-    <p>選擇天數，把景點分配到每一天。行程會自動存在這台裝置，下次打開還在。</p>
+  <div class="admin-notice" role="note">
+    <strong>本機管理介面說明：</strong>本站部署在 GitHub Pages 靜態網站，沒有伺服器後端。後臺編輯會先存在這台瀏覽器的 localStorage，只影響目前這台裝置的顯示；要正式發布上線，請用「匯出 JSON」把資料交給管理者寫回網站程式後重新部署。
   </div>
-  <div class="planner-toolbar">
-    <label>旅遊天數
-      <select id="daysSelect"></select>
-    </label>
-    <div class="planner-summary" id="plannerSummary" aria-live="polite"></div>
-    <div class="planner-actions">
-      <button class="btn btn-light" id="exportBtn" type="button">下載行程文字檔</button>
-      <button class="btn btn-light" id="printBtn" type="button">列印行程</button>
-      <button class="btn btn-danger-ghost" id="clearBtn" type="button">清空行程</button>
+
+  <div class="kpi-grid" id="adminKpis" aria-live="polite"></div>
+
+  <div class="dash-panel admin-toolbar-panel">
+    <div class="panel-head">
+      <h3>資料操作</h3>
+      <div class="admin-actions">
+        <button class="btn btn-small btn-primary" id="adminNewBtn" type="button">＋ 新增景點</button>
+        <button class="btn btn-small btn-teal" id="adminExportBtn" type="button">匯出 JSON</button>
+        <button class="btn btn-small btn-outline-dark" id="adminImportBtn" type="button">匯入 JSON</button>
+        <input type="file" id="adminImportFile" accept="application/json,.json" hidden>
+        <button class="btn btn-small btn-clear" id="adminResetBtn" type="button">還原原始 14 景點</button>
+      </div>
+    </div>
+    <p class="chart-note">匯出檔包含目前全部景點資料（含下架），管理者可據此更新網站並發布；匯入會覆蓋目前資料，還原會回到網站內建的原始 14 個景點。</p>
+  </div>
+
+  <div class="chart-grid admin-charts">
+    <div class="dash-panel chart-panel">
+      <h3>各地區內容量</h3><p class="chart-note">含下架景點；點長條篩選下方管理表格</p>
+      <div id="adminChartRegion"></div>
+    </div>
+    <div class="dash-panel chart-panel">
+      <h3>主題分布</h3><p class="chart-note">含下架景點；點長條篩選管理表格</p>
+      <div id="adminChartTheme"></div>
+    </div>
+    <div class="dash-panel chart-panel">
+      <h3>資料完整度（各欄位齊全率）</h3><p class="chart-note">點長條列出缺該欄位的景點</p>
+      <div id="adminChartCompleteness"></div>
+    </div>
+    <div class="dash-panel chart-panel">
+      <h3>熱門度分布</h3><p class="chart-note">點長條篩選管理表格</p>
+      <div id="adminChartPop"></div>
+    </div>
+    <div class="dash-panel chart-panel">
+      <h3>門票價格分布</h3><p class="chart-note">點長條篩選管理表格</p>
+      <div id="adminChartPrice"></div>
+    </div>
+    <div class="dash-panel chart-panel">
+      <h3>資料品質檢查</h3><p class="chart-note">自動檢查缺照片、缺簡介、數值異常等問題</p>
+      <div id="adminQuality"></div>
     </div>
   </div>
-  <div class="dash-panel planner-analysis">
-    <h3>行程分析</h3>
-    <div class="kpi-grid kpi-grid-dark" id="plannerKpis"></div>
-    <p class="chart-note light-note">每日門票費用（紅）與停留時數（綠）</p>
-    <div id="plannerChart"></div>
-  </div>
-  <div class="days-grid" id="daysGrid"></div>
-  <p class="planner-note">費用為景點門票概估（韓元），不含交通、住宿與餐飲，僅供預算參考，出發前請查官方資訊。</p>
-</section>
 
-<!-- ============ 旅遊提醒 ============ -->
-<section class="section" id="tips">
-  <div class="section-head">
-    <p class="eyebrow dark">TRAVEL TIPS</p>
-    <h2>出發前小提醒</h2>
-    <p>第一次韓國自由行，先把這四件事搞定，旅程順暢一半。</p>
+  <div class="dash-panel admin-table-panel">
+    <div class="panel-head">
+      <h3>景點管理表格</h3>
+      <button class="btn btn-small btn-clear" id="adminClearFilter" type="button">清除表格篩選</button>
+    </div>
+    <div class="filter-row admin-filter-row">
+      <label class="search-box">搜尋景點
+        <input type="search" id="adminSearch" placeholder="搜尋名稱、韓文名、地區、主題…">
+      </label>
+      <label>狀態
+        <select id="adminStatus">
+          <option value="all">全部</option>
+          <option value="published">已上架</option>
+          <option value="unpublished">已下架</option>
+        </select>
+      </label>
+    </div>
+    <p class="active-filters" id="adminActiveFilter" aria-live="polite"></p>
+    <div class="table-scroll" id="adminTable"></div>
   </div>
-  <div class="tips-grid">
-    <article class="tip-card"><span class="tip-icon">🚇</span><h3>交通卡先買好</h3><p>抵達後在機場或便利商店買 T-money 交通卡，首爾、釜山地鐵與公車都能用，轉乘還有優惠，省去每次買票的麻煩。</p></article>
-    <article class="tip-card"><span class="tip-icon">🌸</span><h3>挑對季節最划算</h3><p>3–4 月賞櫻、10–11 月楓紅是熱門旺季，機票住宿要早訂；想避開人潮與高價，5 月與 9 月天氣舒適、CP 值最高。</p></article>
-    <article class="tip-card"><span class="tip-icon">💳</span><h3>預算這樣抓</h3><p>不含機票住宿，市區自由行每日餐飲交通約抓 6–10 萬韓元；景點門票多數免費或數千韓元，購物另外編列才不會爆表。</p></article>
-    <article class="tip-card"><span class="tip-icon">📱</span><h3>地圖與翻譯先裝好</h3><p>韓國當地以 Naver Map 導航最準，搭配 Papago 翻譯看菜單與站名；出發前先把景點韓文名存好，給司機看最方便。</p></article>
-  </div>
-</section>
 
-<section class="cta-band">
-  <h2>下一趟韓國之旅，從數據開始排</h2>
-  <p>不用註冊、不用付費，交叉分析挑好景點，就能帶著行程出發。</p>
-  <a class="btn btn-primary btn-large" href="#dashboard">回到分析儀表板</a>
+  <div class="dash-panel admin-editor-panel" id="adminEditor" hidden>
+    <div class="panel-head">
+      <h3 id="adminEditorTitle">編輯景點</h3>
+      <button class="btn btn-small btn-outline-dark" id="adminEditorCancel" type="button">取消</button>
+    </div>
+    <form id="adminForm" class="admin-form">
+      <input type="hidden" id="f-id">
+      <label>景點名稱 *<input id="f-name" required placeholder="例如：景福宮"></label>
+      <label>韓文名稱<input id="f-ko" placeholder="例如：경복궁"></label>
+      <label>地區 *<input id="f-region" required placeholder="例如：首爾" list="regionList"><datalist id="regionList"></datalist></label>
+      <label>主題 *<input id="f-theme" required placeholder="例如：歷史古蹟" list="themeList"><datalist id="themeList"></datalist></label>
+      <label class="form-wide">簡介<textarea id="f-desc" rows="3" placeholder="景點特色介紹"></textarea></label>
+      <label>門票（韓元）<input id="f-cost" type="number" min="0" step="100" placeholder="0 = 免費"></label>
+      <label>門票說明<input id="f-costLabel" placeholder="例如：門票約 ₩3,000"></label>
+      <label>停留時數（小時）<input id="f-hours" type="number" min="0" step="0.5" placeholder="例如：2.5"></label>
+      <label>熱門度（0–100）<input id="f-pop" type="number" min="0" max="100" step="1" placeholder="例如：90"></label>
+      <label>室內／戶外
+        <select id="f-env"><option>戶外</option><option>混合</option><option>室內</option></select>
+      </label>
+      <label>交通便利度（1–5）<input id="f-transit" type="number" min="1" max="5" step="1" placeholder="例如：4"></label>
+      <label class="form-wide">照片 URL<input id="f-img" type="url" placeholder="https://…（真實照片連結）"></label>
+      <label>交通方式<input id="f-transport" placeholder="例如：地鐵3號線景福宮站"></label>
+      <label>最佳季節<input id="f-season" placeholder="例如：春秋最佳"></label>
+      <label>適合月份（逗號分隔）<input id="f-months" placeholder="例如：3,4,5,9,10"></label>
+      <label>適合族群（逗號分隔）<input id="f-groups" placeholder="例如：親子,情侶"></label>
+      <label class="form-check"><input type="checkbox" id="f-hot"> 熱門景點（顯示在前台熱門區）</label>
+      <label class="form-check"><input type="checkbox" id="f-published" checked> 上架（前台與分析儀表板可見）</label>
+      <div class="form-actions form-wide">
+        <button class="btn btn-primary" type="submit">儲存景點</button>
+        <button class="btn btn-outline-dark" type="button" id="adminEditorCancel2">取消</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="dash-panel admin-log-panel">
+    <div class="panel-head">
+      <h3>操作紀錄</h3>
+      <button class="btn btn-small btn-clear" id="adminClearLog" type="button">清除紀錄</button>
+    </div>
+    <p class="chart-note">本機編輯、新增、刪除、上下架、匯入與還原的紀錄（存在 localStorage）。</p>
+    <ul class="admin-log" id="adminLog"></ul>
+  </div>
 </section>
+</div><!-- /view-admin -->
 </main>
 
 <footer class="site-footer">
