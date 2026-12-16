@@ -1,7 +1,7 @@
 "use strict";
 /* 韓國漫遊 Korea Trip Planner — 景點資料與行程規劃器
    照片：Wikimedia Commons 自由授權真實照片（遠端 URL），授權詳見 CREDITS.md */
-const SPOTS = [
+const DEFAULT_SPOTS = [
  {id:"gyeongbokgung",name:"景福宮",ko:"경복궁",region:"首爾",theme:"歷史古蹟",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Front_view_of_the_Imperial_Throne_Hall_Geunjeongjeon_at_Gyeongbokgung_Palace_with_blue_sky_in_Seoul.jpg/1280px-Front_view_of_the_Imperial_Throne_Hall_Geunjeongjeon_at_Gyeongbokgung_Palace_with_blue_sky_in_Seoul.jpg",hours:2.5,cost:3000,costLabel:"門票約 ₩3,000",transport:"地鐵3號線景福宮站5號出口",season:"春秋最佳",hot:true,desc:"朝鮮王朝的正宮，勤政殿與慶會樓氣勢恢宏。穿韓服入場免費，記得看光化門守門將換崗儀式。"},
  {id:"bukchon",name:"北村韓屋村",ko:"북촌한옥마을",region:"首爾",theme:"歷史古蹟",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Bukchon-ro_11-gil_street_with_hanok_houses_at_blue_hour_in_Bukchon_Hanok_Village_Seoul.jpg/1280px-Bukchon-ro_11-gil_street_with_hanok_houses_at_blue_hour_in_Bukchon_Hanok_Village_Seoul.jpg",hours:1.5,cost:0,costLabel:"免費參觀",transport:"地鐵3號線安國站2號出口步行",season:"四季皆宜",hot:true,desc:"六百多年歷史的韓屋聚落，巷弄間可遠眺首爾塔。居民區請輕聲慢行，清晨與傍晚光線最美。"},
  {id:"myeongdong",name:"明洞",ko:"명동",region:"首爾",theme:"購物美食",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Myeongdong_at_night.jpg/1280px-Myeongdong_at_night.jpg",hours:3,cost:0,costLabel:"免費逛街（購物另計）",transport:"地鐵4號線明洞站6號出口",season:"四季皆宜",hot:true,desc:"首爾最熱鬧的購物商圈，美妝、服飾與街頭小吃一次滿足，夜晚霓虹與人潮最有韓國味。"},
@@ -43,8 +43,59 @@ const EXTRA = {
 "suwon-hwaseong":{pop:78,months:[4,5,9,10],env:"戶外",groups:["長輩","背包客","親子"],transit:3},
 "songdo":{pop:75,months:[4,5,6,9,10],env:"戶外",groups:["情侶","親子","長輩"],transit:3}
 };
-SPOTS.forEach(s=>Object.assign(s,EXTRA[s.id]));
-const spotById = Object.fromEntries(SPOTS.map(s=>[s.id,s]));
+DEFAULT_SPOTS.forEach(s=>{Object.assign(s,EXTRA[s.id]); s.published=true;});
+/* ---------- 資料層：預設資料 + 本機編輯覆蓋（後臺管理） ----------
+   GitHub Pages 為靜態網站，後臺編輯存在 localStorage；
+   匯出 JSON 交管理者寫回程式後發布，才會對所有訪客生效。 */
+const SPOTS_KEY="koreaTripPlanner.spots.v1";
+const LOG_KEY="koreaTripPlanner.adminLog.v1";
+function cloneSpots(list){return JSON.parse(JSON.stringify(list));}
+function normalizeSpot(raw){
+const s=Object.assign({},raw||{});
+s.id=String(s.id||"").trim();
+s.name=String(s.name||"").trim();
+s.ko=String(s.ko||"");
+s.region=String(s.region||"未分類").trim()||"未分類";
+s.theme=String(s.theme||"未分類").trim()||"未分類";
+s.img=String(s.img||"");
+s.hours=Number(s.hours);
+s.cost=Number(s.cost);
+s.costLabel=String(s.costLabel||(s.cost>0?("門票約 ₩"+s.cost.toLocaleString()):"免費參觀"));
+s.transport=String(s.transport||"");
+s.season=String(s.season||"");
+s.hot=!!s.hot;
+s.desc=String(s.desc||"");
+s.pop=(s.pop===null||s.pop===undefined||s.pop==="")?null:Number(s.pop);
+s.months=Array.isArray(s.months)?s.months.map(Number).filter(m=>m>=1&&m<=12):[];
+s.env=["室內","戶外","混合"].includes(s.env)?s.env:"戶外";
+s.groups=Array.isArray(s.groups)?s.groups.map(String).filter(Boolean):[];
+s.transit=(s.transit===null||s.transit===undefined||s.transit==="")?null:Number(s.transit);
+s.published=s.published!==false;
+return s;
+}
+function loadSpots(){
+try{
+const raw=localStorage.getItem(SPOTS_KEY);
+if(raw){const list=JSON.parse(raw);
+if(Array.isArray(list)&&list.length) return list.map(normalizeSpot).filter(x=>x.id&&x.name);}
+}catch(e){}
+return cloneSpots(DEFAULT_SPOTS);
+}
+let SPOTS=loadSpots();
+let spotById={};
+let REGIONS=[],THEMES=[],ALL_REGIONS=[],ALL_THEMES=[];
+function publishedSpots(){return SPOTS.filter(s=>s.published!==false);}
+function refreshDimensions(){
+spotById=Object.fromEntries(SPOTS.map(s=>[s.id,s]));
+const pub=publishedSpots();
+REGIONS=[...new Set(pub.map(s=>s.region))];
+THEMES=[...new Set(pub.map(s=>s.theme))];
+ALL_REGIONS=[...new Set(SPOTS.map(s=>s.region))];
+ALL_THEMES=[...new Set(SPOTS.map(s=>s.theme))];
+}
+refreshDimensions();
+function saveSpots(){try{localStorage.setItem(SPOTS_KEY,JSON.stringify(SPOTS));}catch(e){}}
+function esc(v){return String(v===null||v===undefined?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 const $ = sel => document.querySelector(sel);
 const fmtKRW = n => "₩" + Math.round(n).toLocaleString("ko-KR");
 const STORAGE_KEY = "koreaTripPlanner.v1";
@@ -67,8 +118,6 @@ const t=$("#toast"); t.textContent=msg; t.classList.add("show");
 clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("show"),2600);
 }
 /* ================= 交叉篩選（Crossfilter） ================= */
-const REGIONS=[...new Set(SPOTS.map(s=>s.region))];
-const THEMES=[...new Set(SPOTS.map(s=>s.theme))];
 const ENVS=["戶外","混合","室內"];
 const GROUPS=["親子","情侶","長輩","背包客"];
 const BUDGETS=[
@@ -84,6 +133,12 @@ const HOUR_BUCKETS=[
 ];
 const REGION_COLORS={"首爾":"#e63b4e","釜山":"#0e9594","慶州":"#f2a03d","濟州":"#2b5ea7","全州":"#7b5ea7","水原":"#4c956c","仁川":"#5b8e7d"};
 const THEME_COLORS={"歷史古蹟":"#b5651d","購物美食":"#e63b4e","城市夜景":"#2b5ea7","文化藝術":"#7b5ea7","自然風光":"#0e9594"};
+const FALLBACK_COLORS=["#e63b4e","#0e9594","#f2a03d","#2b5ea7","#7b5ea7","#4c956c","#b5651d","#5b8e7d"];
+function paletteColor(map,key){if(map[key])return map[key];
+let h=0;for(const c of String(key))h=(h*31+c.charCodeAt(0))>>>0;
+return FALLBACK_COLORS[h%FALLBACK_COLORS.length];}
+const regionColor=r=>paletteColor(REGION_COLORS,r);
+const themeColor=t=>paletteColor(THEME_COLORS,t);
 const filters={region:new Set(),theme:new Set(),env:new Set(),group:new Set(),
 budget:new Set(),hours:new Set(),month:null,search:"",sort:"pop"};
 function passes(s,except){
@@ -97,7 +152,7 @@ if(except!=="month"&&filters.month&&!s.months.includes(filters.month))return fal
 if(filters.search&&!(s.name+s.ko+s.region+s.theme+s.env+s.groups.join("")+s.desc).toLowerCase().includes(filters.search))return false;
 return true;
 }
-const filtered=(except)=>SPOTS.filter(s=>passes(s,except));
+const filtered=(except)=>publishedSpots().filter(s=>passes(s,except));
 function toggleFilter(dim,value){
 if(dim==="month"){filters.month=filters.month===value?null:value;}
 else if(filters[dim].has(value))filters[dim].delete(value);
@@ -140,7 +195,7 @@ if(filters.budget.size)parts.push("預算："+BUDGETS.filter(b=>filters.budget.h
 if(filters.hours.size)parts.push("時數："+HOUR_BUCKETS.filter(b=>filters.hours.has(b.id)).map(b=>b.label).join("、"));
 if(filters.month)parts.push("月份："+filters.month+"月");
 if(filters.search)parts.push("關鍵字："+filters.search);
-$("#activeFilters").textContent=parts.length?("目前篩選 — "+parts.join("｜")):"目前未套用篩選，顯示全部 14 個景點。";
+$("#activeFilters").textContent=parts.length?("目前篩選 — "+parts.join("｜")):`目前未套用篩選，顯示全部 ${publishedSpots().length} 個景點。`;
 }
 /* ---------- KPI ---------- */
 const avg=(list,f)=>list.length?list.reduce((a,s)=>a+f(s),0)/list.length:0;
@@ -148,7 +203,7 @@ function renderKPIs(list){
 const regions=new Set(list.map(s=>s.region)).size;
 const free=list.filter(s=>s.cost===0).length;
 const kpis=[
-["符合景點",list.length+" 個","共 14 個"],
+["符合景點",list.length+" 個","共 "+publishedSpots().length+" 個"],
 ["涵蓋地區",regions+" 區",REGIONS.length+" 區總覽"],
 ["平均門票",fmtKRW(avg(list,s=>s.cost)),"概估"],
 ["平均停留",avg(list,s=>s.hours).toFixed(1)+" 小時","每景點"],
@@ -160,19 +215,19 @@ $("#kpiGrid").innerHTML=kpis.map(([t,v,sub])=>
 `<div class="kpi-card"><span class="kpi-title">${t}</span><strong class="kpi-value">${v}</strong><span class="kpi-sub">${sub}</span></div>`).join("");
 }
 /* ---------- 圖表：共用長條 ---------- */
-function barChart(rows,{dim,colorOf}={}){
+function barChart(rows,{dim,colorOf,attr}={}){
 const max=Math.max(1,...rows.map(r=>r.value));
 return `<div class="bars">`+rows.map(r=>`
-<button type="button" class="bar-row ${r.active?"active":""}" data-chart="${dim}:${r.key}" title="點選篩選：${r.label}">
+<button type="button" class="bar-row ${r.active?"active":""}" ${attr||"data-chart"}="${dim}:${esc(r.key)}" title="點選篩選：${esc(r.label)}">
 <span class="bar-label">${r.label}</span>
 <span class="bar-track"><span class="bar-fill" style="width:${r.value/max*100}%;background:${colorOf?colorOf(r):"var(--teal)"}"></span></span>
-<span class="bar-value">${r.value}</span>
+<span class="bar-value">${r.valueLabel!==undefined?r.valueLabel:r.value}</span>
 </button>`).join("")+`</div>`;
 }
 function renderRegionChart(){
 const base=filtered("region");
 const rows=REGIONS.map(r=>({key:r,label:r,value:base.filter(s=>s.region===r).length,active:filters.region.has(r)}));
-$("#chartRegion").innerHTML=barChart(rows,{dim:"region",colorOf:r=>REGION_COLORS[r.key]});
+$("#chartRegion").innerHTML=barChart(rows,{dim:"region",colorOf:r=>regionColor(r.key)});
 }
 function renderBudgetChart(){
 const base=filtered("budget");
@@ -187,13 +242,13 @@ const total=rows.reduce((a,r)=>a+r.value,0)||1;
 const R=70,C=2*Math.PI*R;let offset=0;
 const segs=rows.map(r=>{
 const len=r.value/total*C;
-const seg=`<circle cx="90" cy="90" r="${R}" fill="none" stroke="${THEME_COLORS[r.key]}" stroke-width="30"
+const seg=`<circle cx="90" cy="90" r="${R}" fill="none" stroke="${themeColor(r.key)}" stroke-width="30"
 stroke-dasharray="${Math.max(len-2,0)} ${C-len+2}" stroke-dashoffset="${-offset}"
 class="donut-seg ${filters.theme.has(r.key)?"active":""}" data-chart="theme:${r.key}"><title>${r.key}：${r.value} 個（點選篩選）</title></circle>`;
 offset+=len;return seg;
 }).join("");
 const legend=rows.map(r=>`<button type="button" class="legend-item ${filters.theme.has(r.key)?"active":""}" data-chart="theme:${r.key}">
-<span class="legend-dot" style="background:${THEME_COLORS[r.key]}"></span>${r.key}<strong>${r.value}</strong></button>`).join("");
+<span class="legend-dot" style="background:${themeColor(r.key)}"></span>${r.key}<strong>${r.value}</strong></button>`).join("");
 $("#chartTheme").innerHTML=`<div class="donut-wrap">
 <svg viewBox="0 0 180 180" class="donut" role="img" aria-label="主題分布甜甜圈圖">
 <g transform="rotate(-90 90 90)">${segs}</g>
@@ -208,7 +263,7 @@ const t=0.18+0.82*(v/max);
 return `rgba(230,59,78,${t.toFixed(2)})`;
 }
 function renderMatrix(){
-const base=SPOTS.filter(s=>passes(s,"region")&&passes(s,"theme")&&
+const base=publishedSpots().filter(s=>passes(s,"region")&&passes(s,"theme")&&
 (!filters.env.size||filters.env.has(s.env))&&
 (!filters.group.size||s.groups.some(g=>filters.group.has(g)))&&
 (!filters.budget.size||BUDGETS.some(b=>filters.budget.has(b.id)&&b.test(s)))&&
@@ -244,12 +299,12 @@ const gridX=[0,5000,10000,15000,20000].filter(v=>v<=maxCost).map(v=>
 `<line x1="${x(v)}" y1="${padT}" x2="${x(v)}" y2="${H-padB}" class="grid-line"/>
 <text x="${x(v)}" y="${H-padB+20}" text-anchor="middle" class="axis-text">₩${v/1000}k</text>`).join("");
 const pts=list.map(s=>`<circle cx="${x(s.cost).toFixed(1)}" cy="${y(s.hours).toFixed(1)}"
-r="${(5+s.pop/12).toFixed(1)}" fill="${REGION_COLORS[s.region]}" fill-opacity="0.72"
+r="${(5+s.pop/12).toFixed(1)}" fill="${regionColor(s.region)}" fill-opacity="0.72"
 stroke="#fff" stroke-width="1.5" class="scatter-pt" data-goto="${s.id}">
 <title>${s.name}（${s.region}）門票 ${s.cost?fmtKRW(s.cost):"免費"}・停留 ${s.hours} 小時・熱門度 ${s.pop}</title></circle>
 <text x="${x(s.cost).toFixed(1)}" y="${(y(s.hours)-14).toFixed(1)}" text-anchor="middle" class="pt-label">${s.name}</text>`).join("");
 const legend=REGIONS.filter(r=>list.some(s=>s.region===r)).map(r=>
-`<span class="legend-item static"><span class="legend-dot" style="background:${REGION_COLORS[r]}"></span>${r}</span>`).join("");
+`<span class="legend-item static"><span class="legend-dot" style="background:${regionColor(r)}"></span>${r}</span>`).join("");
 $("#chartScatter").innerHTML=list.length?
 `<svg viewBox="0 0 ${W} ${H}" class="scatter" role="img" aria-label="門票費用與停留時數散佈圖">
 ${gridY}${gridX}
@@ -303,33 +358,36 @@ const SORTERS={
 pop:(a,b)=>b.pop-a.pop, costAsc:(a,b)=>a.cost-b.cost, costDesc:(a,b)=>b.cost-a.cost,
 hoursAsc:(a,b)=>a.hours-b.hours, hoursDesc:(a,b)=>b.hours-a.hours, transit:(a,b)=>b.transit-a.transit
 };
+function spotCard(s,prefix){
+return `
+<article class="spot-card" id="${prefix}${esc(s.id)}">
+<div class="photo"><img src="${esc(s.img)}" alt="${esc(s.name)}真實照片" loading="lazy">
+<div class="spot-tags"><span>${esc(s.region)}</span><span>${esc(s.theme)}</span><span>${esc(s.env)}</span></div>
+<span class="pop-badge">熱門度 ${s.pop===null?"—":s.pop}</span></div>
+<div class="spot-body">
+<h3>${esc(s.name)}<span class="ko">${esc(s.ko)}</span></h3>
+<p class="spot-desc">${esc(s.desc)}</p>
+<dl class="spot-meta">
+<div><dt>建議停留</dt><dd>約 ${s.hours} 小時</dd></div>
+<div><dt>最佳季節</dt><dd>${esc(s.season)}</dd></div>
+<div><dt>適合月份</dt><dd>${s.months.length===12?"全年":(s.months.length?s.months.join("、")+" 月":"—")}</dd></div>
+<div><dt>適合族群</dt><dd>${esc(s.groups.join("、")||"—")}</dd></div>
+<div><dt>交通便利度</dt><dd>${s.transit?("●".repeat(s.transit)+"○".repeat(Math.max(0,5-s.transit))+" "+s.transit+"/5"):"—"}</dd></div>
+<div><dt>熱門度</dt><dd>${s.pop===null?"—":s.pop+" / 100"}</dd></div>
+<div style="grid-column:1/-1"><dt>交通方式</dt><dd>${esc(s.transport)}</dd></div>
+</dl>
+<div class="spot-foot">
+<div class="spot-price">${s.cost>0?fmtKRW(s.cost):"免費"}<small>${esc(s.costLabel)}，僅供參考</small></div>
+<button class="btn btn-primary btn-small ${inPlan(s.id)?"btn-added":""}" data-add="${esc(s.id)}">${inPlan(s.id)?"✓ 已加入":"＋ 加入行程"}</button>
+</div>
+</div>
+</article>`;
+}
 function renderSpots(list){
 const sorted=[...list].sort(SORTERS[filters.sort]||SORTERS.pop);
 $("#resultCount").textContent=`共 ${sorted.length} 個景點`+(activeFilterCount()?"（已套用交叉篩選）":"");
 $("#emptyState").hidden=sorted.length>0;
-$("#spotGrid").innerHTML=sorted.map(s=>`
-<article class="spot-card" id="spot-${s.id}">
-<div class="photo"><img src="${s.img}" alt="${s.name}真實照片" loading="lazy">
-<div class="spot-tags"><span>${s.region}</span><span>${s.theme}</span><span>${s.env}</span></div>
-<span class="pop-badge">熱門度 ${s.pop}</span></div>
-<div class="spot-body">
-<h3>${s.name}<span class="ko">${s.ko}</span></h3>
-<p class="spot-desc">${s.desc}</p>
-<dl class="spot-meta">
-<div><dt>建議停留</dt><dd>約 ${s.hours} 小時</dd></div>
-<div><dt>最佳季節</dt><dd>${s.season}</dd></div>
-<div><dt>適合月份</dt><dd>${s.months.length===12?"全年":s.months.join("、")+" 月"}</dd></div>
-<div><dt>適合族群</dt><dd>${s.groups.join("、")}</dd></div>
-<div><dt>交通便利度</dt><dd>${"●".repeat(s.transit)}${"○".repeat(5-s.transit)} ${s.transit}/5</dd></div>
-<div><dt>熱門度</dt><dd>${s.pop} / 100</dd></div>
-<div style="grid-column:1/-1"><dt>交通方式</dt><dd>${s.transport}</dd></div>
-</dl>
-<div class="spot-foot">
-<div class="spot-price">${s.cost?fmtKRW(s.cost):"免費"}<small>${s.costLabel}，僅供參考</small></div>
-<button class="btn btn-primary btn-small ${inPlan(s.id)?"btn-added":""}" data-add="${s.id}">${inPlan(s.id)?"✓ 已加入":"＋ 加入行程"}</button>
-</div>
-</div>
-</article>`).join("");
+$("#spotGrid").innerHTML=sorted.map(s=>spotCard(s,"spot-")).join("");
 }
 /* ---------- 儀表板總渲染 ---------- */
 function renderDashboard(){
@@ -353,7 +411,7 @@ $("#routeGrid").innerHTML=ROUTES.map(r=>`
 <div class="route-body">
 <span class="route-days">${r.days} 天路線</span>
 <h3>${r.title}</h3><p>${r.desc}</p>
-<ul class="route-list">${r.plan.map((day,i)=>`<li>第 ${i+1} 天：${day.map(id=>spotById[id].name).join(" → ")}</li>`).join("")}</ul>
+<ul class="route-list">${r.plan.map((day,i)=>`<li>第 ${i+1} 天：${day.map(id=>spotById[id]?spotById[id].name:id).join(" → ")}</li>`).join("")}</ul>
 <button class="btn btn-primary" data-route="${r.id}">一鍵載入這條路線</button>
 </div>
 </article>`).join("");
@@ -361,21 +419,24 @@ $("#routeGrid").innerHTML=ROUTES.map(r=>`
 /* ---------- 行程規劃器 ---------- */
 function renderDayOptions(){
 $("#daysSelect").innerHTML=Array.from({length:10},(_,i)=>`<option value="${i+1}" ${state.days===i+1?"selected":""}>${i+1} 天</option>`).join("");
-const cur=$("#targetDay").value;
-$("#targetDay").innerHTML=Array.from({length:state.days},(_,i)=>`<option value="${i+1}">第 ${i+1} 天</option>`).join("");
-if(cur && +cur<=state.days) $("#targetDay").value=cur;
+["#targetDay","#frontTargetDay"].forEach(sel=>{
+const el=$(sel); if(!el) return;
+const cur=el.value;
+el.innerHTML=Array.from({length:state.days},(_,i)=>`<option value="${i+1}">第 ${i+1} 天</option>`).join("");
+if(cur && +cur<=state.days) el.value=cur;
+});
 }
 function dayStats(list){
 return {count:list.length,
-hours:list.reduce((a,id)=>a+spotById[id].hours,0),
-cost:list.reduce((a,id)=>a+spotById[id].cost,0)};
+hours:list.reduce((a,id)=>a+(spotById[id]?spotById[id].hours:0),0),
+cost:list.reduce((a,id)=>a+(spotById[id]?spotById[id].cost:0),0)};
 }
 function renderPlannerAnalysis(){
 const days=Array.from({length:state.days},(_,i)=>dayStats(state.plan[i+1]||[]));
 const totalCost=days.reduce((a,d)=>a+d.cost,0);
 const totalHours=days.reduce((a,d)=>a+d.hours,0);
 const totalCount=days.reduce((a,d)=>a+d.count,0);
-const regions=new Set(Object.values(state.plan).flat().map(id=>spotById[id].region)).size;
+const regions=new Set(Object.values(state.plan).flat().filter(id=>spotById[id]).map(id=>spotById[id].region)).size;
 const kpis=[
 ["行程天數",state.days+" 天"],["已排景點",totalCount+" 個"],["涵蓋地區",regions+" 區"],
 ["門票總估計",fmtKRW(totalCost)],["約台幣","NT$"+Math.round(totalCost*0.024).toLocaleString()],
@@ -414,11 +475,11 @@ let totalCost=0,totalCount=0;
 $("#daysGrid").innerHTML=Array.from({length:state.days},(_,i)=>{
 const d=i+1,list=state.plan[d],st=dayStats(list);
 totalCost+=st.cost; totalCount+=st.count;
-const items=list.map((id,idx)=>{const s=spotById[id];return `
+const items=list.map((id,idx)=>{const s=spotById[id];if(!s)return "";return `
 <li class="day-item">
-<img src="${s.img}" alt="${s.name}">
-<div class="info"><div class="name">${idx+1}. ${s.name}</div>
-<div class="sub">${s.region} ・ 約 ${s.hours} 小時 ・ ${s.cost?fmtKRW(s.cost):"免費"}</div></div>
+<img src="${esc(s.img)}" alt="${esc(s.name)}">
+<div class="info"><div class="name">${idx+1}. ${esc(s.name)}</div>
+<div class="sub">${esc(s.region)} ・ 約 ${s.hours} 小時 ・ ${s.cost?fmtKRW(s.cost):"免費"}</div></div>
 <div class="item-btns">
 <button data-move="${d}:${idx}:-1" title="上移" aria-label="上移">↑</button>
 <button data-move="${d}:${idx}:1" title="下移" aria-label="下移">↓</button>
@@ -438,9 +499,11 @@ $("#plannerSummary").innerHTML=
 renderPlannerAnalysis();
 saveState();
 }
-function refreshSpots(){ renderSpots(filtered());}
+function refreshSpots(){ renderSpots(filtered()); renderFrontSpots();}
 function addSpot(id){
-const day=+($("#targetDay").value||1);
+if(!spotById[id]) return;
+const sel=currentView==="dashboard"?$("#targetDay"):$("#frontTargetDay");
+const day=+((sel&&sel.value)||1);
 if(state.plan[day].includes(id)){ toast(`「${spotById[id].name}」已經在第 ${day} 天了`); return;}
 state.plan[day].push(id);
 renderPlanner(); refreshSpots();
@@ -451,9 +514,9 @@ const r=ROUTES.find(x=>x.id===routeId); if(!r) return;
 const hasItems=Object.values(state.plan).some(l=>l.length);
 if(hasItems &&!confirm(`載入「${r.title}」會取代目前的行程，確定嗎？`)) return;
 state={days:r.days,plan:{}};
-r.plan.forEach((day,i)=>state.plan[i+1]=[...day]);
+r.plan.forEach((day,i)=>state.plan[i+1]=day.filter(id=>spotById[id]));
 renderPlanner(); refreshSpots();
-document.getElementById("planner").scrollIntoView({behavior:"smooth"});
+navigate("home","planner");
 toast(`已載入「${r.title}」，可以再依你的步調調整`);
 }
 function exportText(){
@@ -463,7 +526,7 @@ for(let d=1;d<=state.days;d++){
 const list=state.plan[d],st=dayStats(list); total+=st.cost;
 lines.push(`${st.count} 個景點，約 ${st.hours} 小時，門票估計 ${fmtKRW(st.cost)}`);
 if(!list.length) lines.push(" （尚未安排）");
-list.forEach((id,i)=>{const s=spotById[id];
+list.forEach((id,i)=>{const s=spotById[id];if(!s)return;
 lines.push(` ${i+1}. ${s.name}（${s.ko}）— ${s.region}，約 ${s.hours} 小時，${s.costLabel}`);
 lines.push(` 交通：${s.transport}`);});
 lines.push("");
@@ -476,8 +539,403 @@ a.href=URL.createObjectURL(blob); a.download="korea-trip-itinerary.txt"; a.click
 URL.revokeObjectURL(a.href);
 toast("行程文字檔已下載");
 }
+/* ================= 前台網站（最一開始的內容） ================= */
+const frontFilters={region:"all",theme:"all",search:"",sort:"pop"};
+function renderFront(){
+const pub=publishedSpots();
+$("#heroSpotCount").textContent=pub.length;
+$("#heroRegionCount").textContent=REGIONS.length;
+const hot=pub.filter(s=>s.hot).sort((a,b)=>(b.pop||0)-(a.pop||0));
+const hotList=(hot.length?hot:[...pub].sort((a,b)=>(b.pop||0)-(a.pop||0))).slice(0,6);
+$("#hotGrid").innerHTML=hotList.map(s=>`
+<a class="hot-card" href="#explore-front" data-hot="${esc(s.id)}">
+<span class="hot-badge">熱門度 ${s.pop===null?"—":s.pop}</span>
+<img src="${esc(s.img)}" alt="${esc(s.name)}真實照片" loading="lazy">
+<div class="hot-info"><h3>${esc(s.name)}<span class="ko"> ${esc(s.ko)}</span></h3>
+<p>${esc(s.region)} ・ ${esc(s.theme)} ・ ${esc(s.desc.slice(0,42))}…</p></div>
+</a>`).join("");
+const regionSel=$("#frontRegion"),themeSel=$("#frontTheme");
+regionSel.innerHTML=`<option value="all">全部地區</option>`+REGIONS.map(r=>`<option value="${esc(r)}">${esc(r)}</option>`).join("");
+themeSel.innerHTML=`<option value="all">全部主題</option>`+THEMES.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join("");
+if(!REGIONS.includes(frontFilters.region))frontFilters.region="all";
+if(!THEMES.includes(frontFilters.theme))frontFilters.theme="all";
+regionSel.value=frontFilters.region; themeSel.value=frontFilters.theme;
+$("#frontSort").value=frontFilters.sort;
+renderFrontSpots();
+}
+function frontFiltered(){
+return publishedSpots().filter(s=>
+(frontFilters.region==="all"||s.region===frontFilters.region)&&
+(frontFilters.theme==="all"||s.theme===frontFilters.theme)&&
+(!frontFilters.search||(s.name+s.ko+s.region+s.theme+s.env+s.groups.join("")+s.desc).toLowerCase().includes(frontFilters.search))
+).sort(SORTERS[frontFilters.sort]||SORTERS.pop);
+}
+function renderFrontSpots(){
+const list=frontFiltered();
+$("#frontResultCount").textContent=`共 ${list.length} 個景點`;
+$("#frontEmptyState").hidden=list.length>0;
+$("#frontSpotGrid").innerHTML=list.map(s=>spotCard(s,"front-spot-")).join("");
+}
+/* ================= 後臺管理儀表板 ================= */
+function loadLog(){
+try{const list=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");
+if(Array.isArray(list))return list;}catch(e){}
+return [];
+}
+let adminLog=loadLog();
+function logAction(type,detail){
+adminLog.unshift({time:new Date().toISOString(),type,detail});
+adminLog=adminLog.slice(0,100);
+try{localStorage.setItem(LOG_KEY,JSON.stringify(adminLog));}catch(e){}
+}
+const FIELD_CHECKS=[
+{key:"name",label:"名稱",test:s=>!!s.name},
+{key:"ko",label:"韓文名",test:s=>!!s.ko},
+{key:"region",label:"地區",test:s=>!!s.region&&s.region!=="未分類"},
+{key:"theme",label:"主題",test:s=>!!s.theme&&s.theme!=="未分類"},
+{key:"img",label:"照片",test:s=>/^https?:\/\//.test(s.img||"")},
+{key:"desc",label:"簡介",test:s=>(s.desc||"").length>=10},
+{key:"cost",label:"門票",test:s=>Number.isFinite(s.cost)&&s.cost>=0&&s.cost<=200000},
+{key:"hours",label:"停留時數",test:s=>Number.isFinite(s.hours)&&s.hours>0&&s.hours<=12},
+{key:"pop",label:"熱門度",test:s=>s.pop!==null&&s.pop>=0&&s.pop<=100},
+{key:"env",label:"室內/戶外",test:s=>["室內","戶外","混合"].includes(s.env)},
+{key:"groups",label:"適合族群",test:s=>s.groups.length>0},
+{key:"months",label:"適合月份",test:s=>s.months.length>0},
+{key:"transit",label:"交通便利度",test:s=>s.transit!==null&&s.transit>=1&&s.transit<=5},
+{key:"transport",label:"交通方式",test:s=>!!s.transport},
+{key:"season",label:"最佳季節",test:s=>!!s.season}
+];
+function completenessStats(){
+return FIELD_CHECKS.map(f=>{
+const ok=SPOTS.filter(f.test).length;
+return {key:f.key,label:f.label,ok,total:SPOTS.length,
+pct:SPOTS.length?Math.round(ok/SPOTS.length*100):100,missing:SPOTS.length-ok};
+});
+}
+function overallCompleteness(){
+const stats=completenessStats();
+const ok=stats.reduce((a,x)=>a+x.ok,0),total=stats.reduce((a,x)=>a+x.total,0);
+return total?Math.round(ok/total*100):100;
+}
+function qualityIssues(){
+const issues=[];
+const seenId=new Set(),seenName=new Set();
+SPOTS.forEach(s=>{
+const list=[];
+if(!/^https?:\/\//.test(s.img||""))list.push("缺照片或照片 URL 無效");
+if((s.desc||"").length<10)list.push("缺簡介或簡介太短");
+if(!Number.isFinite(s.cost)||s.cost<0||s.cost>200000)list.push("門票數值異常");
+if(!Number.isFinite(s.hours)||s.hours<=0||s.hours>12)list.push("停留時數異常");
+if(s.pop===null||s.pop<0||s.pop>100)list.push("熱門度未填或超出 0–100");
+if(!s.region||s.region==="未分類")list.push("缺地區");
+if(!s.theme||s.theme==="未分類")list.push("缺主題");
+if(s.transit===null||s.transit<1||s.transit>5)list.push("交通便利度未填或異常");
+if(!s.months.length)list.push("缺適合月份");
+if(!s.groups.length)list.push("缺適合族群");
+if(seenId.has(s.id))list.push("景點 id 重複");
+if(seenName.has(s.name))list.push("景點名稱重複");
+seenId.add(s.id);seenName.add(s.name);
+if(list.length)issues.push({id:s.id,name:s.name,issues:list});
+});
+return issues;
+}
+const POP_BUCKETS=[
+{id:"p0",label:"0–59",test:s=>s.pop!==null&&s.pop<60},
+{id:"p60",label:"60–79",test:s=>s.pop!==null&&s.pop>=60&&s.pop<80},
+{id:"p80",label:"80–89",test:s=>s.pop!==null&&s.pop>=80&&s.pop<90},
+{id:"p90",label:"90–100",test:s=>s.pop!==null&&s.pop>=90},
+{id:"pnull",label:"未填",test:s=>s.pop===null}
+];
+const adminFilters={region:null,theme:null,pop:null,price:null,missing:null,search:"",status:"all"};
+let adminSort={key:"pop",dir:-1};
+function adminFilteredSpots(){
+const check=FIELD_CHECKS.find(f=>f.key===adminFilters.missing);
+let list=SPOTS.filter(s=>
+(!adminFilters.region||s.region===adminFilters.region)&&
+(!adminFilters.theme||s.theme===adminFilters.theme)&&
+(!adminFilters.pop||POP_BUCKETS.some(b=>b.id===adminFilters.pop&&b.test(s)))&&
+(!adminFilters.price||BUDGETS.some(b=>b.id===adminFilters.price&&b.test(s)))&&
+(!check||!check.test(s))&&
+(adminFilters.status==="all"||(adminFilters.status==="published")===s.published)&&
+(!adminFilters.search||(s.name+s.ko+s.region+s.theme+s.desc).toLowerCase().includes(adminFilters.search))
+);
+const k=adminSort.key,dir=adminSort.dir;
+list.sort((a,b)=>{
+let va=a[k],vb=b[k];
+if(k==="status"){va=a.published?1:0;vb=b.published?1:0;}
+if(va===null||va===undefined)va=-Infinity;
+if(vb===null||vb===undefined)vb=-Infinity;
+return (typeof va==="string"?va.localeCompare(vb,"zh-Hant"):va-vb)*dir;
+});
+return list;
+}
+function renderAdminKPIs(){
+const pub=publishedSpots();
+const free=SPOTS.filter(s=>s.cost===0).length;
+const inItinerary=Object.values(state.plan).flat().filter(id=>spotById[id]).length;
+const kpis=[
+["景點總數",SPOTS.length+" 個","上架 "+pub.length+" ・ 下架 "+(SPOTS.length-pub.length)],
+["地區數",ALL_REGIONS.length+" 區",ALL_REGIONS.join("、")],
+["主題數",ALL_THEMES.length+" 種",ALL_THEMES.join("、")],
+["資料完整度",overallCompleteness()+"%",FIELD_CHECKS.length+" 個欄位檢查"],
+["免費／付費",free+"／"+(SPOTS.length-free),"免費景點／付費景點"],
+["平均熱門度",Math.round(avg(SPOTS.filter(s=>s.pop!==null),s=>s.pop))+" / 100","已填熱門度者"],
+["行程已排景點",inItinerary+" 個",state.days+" 天行程"],
+["本機編輯次數",adminLog.length+" 次","操作紀錄筆數"]
+];
+$("#adminKpis").innerHTML=kpis.map(([t,v,sub])=>
+`<div class="kpi-card"><span class="kpi-title">${t}</span><strong class="kpi-value">${esc(v)}</strong><span class="kpi-sub">${esc(sub)}</span></div>`).join("");
+}
+function renderAdminCharts(){
+$("#adminChartRegion").innerHTML=barChart(
+ALL_REGIONS.map(r=>({key:r,label:r,value:SPOTS.filter(s=>s.region===r).length,active:adminFilters.region===r})),
+{dim:"region",attr:"data-admin-chart",colorOf:r=>regionColor(r.key)});
+$("#adminChartTheme").innerHTML=barChart(
+ALL_THEMES.map(t=>({key:t,label:t,value:SPOTS.filter(s=>s.theme===t).length,active:adminFilters.theme===t})),
+{dim:"theme",attr:"data-admin-chart",colorOf:r=>themeColor(r.key)});
+$("#adminChartCompleteness").innerHTML=barChart(
+completenessStats().map(x=>({key:x.key,label:x.label,value:x.pct,valueLabel:x.pct+"%",active:adminFilters.missing===x.key})),
+{dim:"missing",attr:"data-admin-chart",colorOf:r=>r.value===100?"var(--teal)":"var(--coral)"});
+$("#adminChartPop").innerHTML=barChart(
+POP_BUCKETS.map(b=>({key:b.id,label:b.label,value:SPOTS.filter(b.test).length,active:adminFilters.pop===b.id})),
+{dim:"pop",attr:"data-admin-chart",colorOf:()=>"var(--navy)"});
+$("#adminChartPrice").innerHTML=barChart(
+BUDGETS.map(b=>({key:b.id,label:b.label,value:SPOTS.filter(b.test).length,active:adminFilters.price===b.id})),
+{dim:"price",attr:"data-admin-chart",colorOf:()=>"var(--coral)"});
+}
+function renderAdminQuality(){
+const issues=qualityIssues();
+$("#adminQuality").innerHTML=issues.length?
+`<p class="quality-summary warn">發現 ${issues.length} 個景點有資料問題：</p>
+<ul class="quality-list">${issues.map(x=>`<li><strong>${esc(x.name)}</strong>：${esc(x.issues.join("、"))}
+<button type="button" class="link-btn" data-admin-edit="${esc(x.id)}">前往編輯</button></li>`).join("")}</ul>`
+:`<p class="quality-summary ok">✓ 全部通過：${SPOTS.length} 個景點資料完整，無缺漏或異常。</p>`;
+}
+function sortMark(key){return adminSort.key===key?(adminSort.dir>0?" ▲":" ▼"):"";}
+function renderAdminTable(){
+const list=adminFilteredSpots();
+const parts=[];
+if(adminFilters.region)parts.push("地區："+adminFilters.region);
+if(adminFilters.theme)parts.push("主題："+adminFilters.theme);
+if(adminFilters.pop)parts.push("熱門度："+(POP_BUCKETS.find(b=>b.id===adminFilters.pop)||{}).label);
+if(adminFilters.price)parts.push("門票："+(BUDGETS.find(b=>b.id===adminFilters.price)||{}).label);
+if(adminFilters.missing)parts.push("缺欄位："+(FIELD_CHECKS.find(f=>f.key===adminFilters.missing)||{}).label);
+if(adminFilters.status!=="all")parts.push("狀態："+(adminFilters.status==="published"?"已上架":"已下架"));
+if(adminFilters.search)parts.push("搜尋："+adminFilters.search);
+$("#adminActiveFilter").textContent=(parts.length?("目前篩選 — "+parts.join("｜")+"，"):"")+`顯示 ${list.length} / ${SPOTS.length} 個景點`;
+const th=(key,label)=>`<th><button type="button" class="th-sort" data-admin-sort="${key}">${label}${sortMark(key)}</button></th>`;
+$("#adminTable").innerHTML=`<table class="admin-table"><thead><tr>
+<th>照片</th>${th("name","名稱")}${th("region","地區")}${th("theme","主題")}
+${th("cost","門票")}${th("hours","時數")}${th("pop","熱門度")}${th("status","狀態")}<th>操作</th>
+</tr></thead><tbody>`+
+(list.length?list.map(s=>`<tr class="${s.published?"":"row-unpublished"}">
+<td><img class="admin-thumb" src="${esc(s.img)}" alt="${esc(s.name)}"></td>
+<td><strong>${esc(s.name)}</strong><span class="admin-sub">${esc(s.ko)}${s.hot?" ・ 熱門":""}</span></td>
+<td>${esc(s.region)}</td><td>${esc(s.theme)}</td>
+<td>${s.cost>0?fmtKRW(s.cost):"免費"}</td>
+<td>${Number.isFinite(s.hours)?s.hours+" 小時":"—"}</td>
+<td>${s.pop===null?"未填":s.pop}</td>
+<td><span class="status-badge ${s.published?"on":"off"}">${s.published?"已上架":"已下架"}</span></td>
+<td class="admin-row-actions">
+<button type="button" class="btn btn-small btn-outline-dark" data-admin-edit="${esc(s.id)}">編輯</button>
+<button type="button" class="btn btn-small ${s.published?"btn-clear":"btn-teal"}" data-admin-toggle="${esc(s.id)}">${s.published?"下架":"上架"}</button>
+<button type="button" class="btn btn-small btn-danger" data-admin-delete="${esc(s.id)}">刪除</button>
+</td></tr>`).join("")
+:`<tr><td colspan="9" class="chart-empty">沒有符合篩選的景點。</td></tr>`)+
+`</tbody></table>`;
+}
+function renderAdminLog(){
+$("#adminLog").innerHTML=adminLog.length?adminLog.map(x=>{
+const d=new Date(x.time);
+const when=isNaN(d)?x.time:d.toLocaleString("zh-TW",{hour12:false});
+return `<li><span class="log-time">${esc(when)}</span><span class="log-type">${esc(x.type)}</span>${esc(x.detail)}</li>`;
+}).join(""):`<li class="log-empty">尚無操作紀錄。編輯、新增、刪除或上下架景點後會記錄在這裡。</li>`;
+}
+function renderAdmin(){
+renderAdminKPIs(); renderAdminCharts(); renderAdminQuality(); renderAdminTable(); renderAdminLog();
+$("#regionList").innerHTML=ALL_REGIONS.map(r=>`<option value="${esc(r)}">`).join("");
+$("#themeList").innerHTML=ALL_THEMES.map(t=>`<option value="${esc(t)}">`).join("");
+}
+/* ---------- 後臺 CRUD / 匯出入 ---------- */
+function pruneFilterSets(){
+["region","theme"].forEach(dim=>{
+filters[dim]=new Set([...filters[dim]].filter(v=>(dim==="region"?REGIONS:THEMES).includes(v)));
+});
+}
+function renderAll(){
+refreshDimensions(); pruneFilterSets();
+renderFront(); renderDashboard(); renderRoutes(); renderPlanner(); renderAdmin();
+}
+function applySpotEdit(raw,isNew){
+const s=normalizeSpot(raw);
+if(!s.name||!s.region||!s.theme)return null;
+if(isNew){
+if(!s.id)s.id="spot-"+Date.now();
+let base=s.id,n=2;
+while(spotById[s.id])s.id=base+"-"+(n++);
+SPOTS.push(s);
+logAction("新增","新增景點「"+s.name+"」（"+s.region+"／"+s.theme+"）");
+}else{
+const i=SPOTS.findIndex(x=>x.id===s.id);
+if(i<0)return null;
+SPOTS[i]=s;
+logAction("編輯","編輯景點「"+s.name+"」");
+}
+saveSpots(); renderAll();
+return s;
+}
+function deleteSpot(id){
+const s=spotById[id]; if(!s)return false;
+if(!confirm(`確定要刪除「${s.name}」嗎？此操作只影響本機資料，匯出發布後才會正式生效。`))return false;
+SPOTS=SPOTS.filter(x=>x.id!==id);
+Object.keys(state.plan).forEach(d=>state.plan[d]=state.plan[d].filter(x=>x!==id));
+saveSpots(); logAction("刪除","刪除景點「"+s.name+"」"); renderAll();
+toast(`已刪除「${s.name}」`);
+return true;
+}
+function togglePublished(id){
+const s=spotById[id]; if(!s)return false;
+s.published=!s.published;
+saveSpots(); logAction(s.published?"上架":"下架","「"+s.name+"」"+(s.published?"已上架":"已下架"));
+renderAll();
+toast(`「${s.name}」已${s.published?"上架":"下架"}`);
+return true;
+}
+function resetSpots(){
+if(!confirm("確定要還原為原始 14 個景點嗎？目前本機編輯（新增/修改/刪除）將被清除。"))return false;
+SPOTS=cloneSpots(DEFAULT_SPOTS);
+saveSpots(); logAction("還原","還原為原始 14 個景點資料"); renderAll();
+toast("已還原原始 14 個景點");
+return true;
+}
+function exportData(){
+return {site:"korea-trip-planner",version:1,exportedAt:new Date().toISOString(),
+count:SPOTS.length,spots:cloneSpots(SPOTS)};
+}
+function downloadExport(){
+const blob=new Blob([JSON.stringify(exportData(),null,2)],{type:"application/json;charset=utf-8"});
+const a=document.createElement("a");
+a.href=URL.createObjectURL(blob); a.download="korea-spots-export.json"; a.click();
+URL.revokeObjectURL(a.href);
+logAction("匯出","匯出全部 "+SPOTS.length+" 個景點 JSON"); renderAdmin();
+toast("景點資料 JSON 已下載");
+}
+function importData(data){
+const list=Array.isArray(data)?data:(data&&Array.isArray(data.spots)?data.spots:null);
+if(!list||!list.length)return 0;
+const seen=new Set();
+const cleaned=list.map(normalizeSpot).filter(s=>s.name).map(s=>{
+if(!s.id)s.id="spot-"+Math.random().toString(36).slice(2,9);
+let base=s.id,n=2;
+while(seen.has(s.id))s.id=base+"-"+(n++);
+seen.add(s.id); return s;
+});
+if(!cleaned.length)return 0;
+SPOTS=cleaned;
+saveSpots(); logAction("匯入","匯入 "+cleaned.length+" 個景點，覆蓋本機資料"); renderAll();
+return cleaned.length;
+}
+/* ---------- 後臺編輯表單 ---------- */
+let editingId=null;
+function openEditor(id){
+editingId=id;
+const s=id?spotById[id]:null;
+$("#adminEditorTitle").textContent=s?("編輯景點："+s.name):"新增景點";
+$("#f-id").value=s?s.id:"";
+$("#f-name").value=s?s.name:"";
+$("#f-ko").value=s?s.ko:"";
+$("#f-region").value=s?s.region:"";
+$("#f-theme").value=s?s.theme:"";
+$("#f-desc").value=s?s.desc:"";
+$("#f-cost").value=s?s.cost:"";
+$("#f-costLabel").value=s?s.costLabel:"";
+$("#f-hours").value=s?s.hours:"";
+$("#f-pop").value=s&&s.pop!==null?s.pop:"";
+$("#f-env").value=s?s.env:"戶外";
+$("#f-transit").value=s&&s.transit!==null?s.transit:"";
+$("#f-img").value=s?s.img:"";
+$("#f-transport").value=s?s.transport:"";
+$("#f-season").value=s?s.season:"";
+$("#f-months").value=s?s.months.join(","):"";
+$("#f-groups").value=s?s.groups.join(","):"";
+$("#f-hot").checked=s?!!s.hot:false;
+$("#f-published").checked=s?s.published!==false:true;
+$("#adminEditor").hidden=false;
+$("#adminEditor").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function closeEditor(){editingId=null;$("#adminEditor").hidden=true;}
+function readEditorSpot(){
+const parseList=v=>v.split(/[,，、\s]+/).map(x=>x.trim()).filter(Boolean);
+return {
+id:$("#f-id").value||undefined,
+name:$("#f-name").value.trim(),
+ko:$("#f-ko").value.trim(),
+region:$("#f-region").value.trim(),
+theme:$("#f-theme").value.trim(),
+desc:$("#f-desc").value.trim(),
+cost:$("#f-cost").value===""?0:Number($("#f-cost").value),
+costLabel:$("#f-costLabel").value.trim(),
+hours:$("#f-hours").value===""?NaN:Number($("#f-hours").value),
+pop:$("#f-pop").value===""?null:Number($("#f-pop").value),
+env:$("#f-env").value,
+transit:$("#f-transit").value===""?null:Number($("#f-transit").value),
+img:$("#f-img").value.trim(),
+transport:$("#f-transport").value.trim(),
+season:$("#f-season").value.trim(),
+months:parseList($("#f-months").value).map(Number),
+groups:parseList($("#f-groups").value),
+hot:$("#f-hot").checked,
+published:$("#f-published").checked
+};
+}
+/* ================= 三檢視路由 ================= */
+let currentView="home";
+const ANCHOR_VIEW={home:"home",hot:"home","explore-front":"home",routes:"home",planner:"home",tips:"home",
+dashboard:"dashboard",explore:"dashboard",admin:"admin"};
+function showView(view,anchorId){
+currentView=["home","dashboard","admin"].includes(view)?view:"home";
+["home","dashboard","admin"].forEach(v=>{
+const el=document.getElementById("view-"+v);
+if(el)el.hidden=v!==currentView;
+});
+const links=document.querySelectorAll?document.querySelectorAll("[data-view-link]"):[];
+links.forEach(a=>a.classList.toggle("active",a.dataset.viewLink===currentView));
+if(anchorId&&anchorId!==currentView){
+const target=document.getElementById(anchorId);
+if(target&&target.scrollIntoView){target.scrollIntoView({behavior:"smooth",block:"start"});return;}
+}
+if(typeof window!=="undefined"&&window.scrollTo)window.scrollTo({top:0,behavior:"smooth"});
+}
+function navigate(view,anchorId){
+const hash="#"+(anchorId||view);
+if(typeof location!=="undefined"&&location.hash!==hash){location.hash=hash;}
+else showView(view,anchorId);
+}
+function applyHash(){
+const raw=(typeof location!=="undefined"?location.hash:"").replace(/^#/,"");
+if(!raw){showView("home");return;}
+const view=ANCHOR_VIEW[raw];
+if(view)showView(view,raw==="home"||raw==="dashboard"||raw==="admin"?null:raw);
+else showView("home");
+}
 /* ---------- 事件 ---------- */
 document.addEventListener("click",e=>{
+const adminChart=e.target.closest("[data-admin-chart]");
+if(adminChart){const[dim,val]=adminChart.dataset.adminChart.split(":");
+adminFilters[dim]=adminFilters[dim]===val?null:val;renderAdmin();return;}
+const adminEdit=e.target.closest("[data-admin-edit]");
+if(adminEdit)return openEditor(adminEdit.dataset.adminEdit);
+const adminToggle=e.target.closest("[data-admin-toggle]");
+if(adminToggle)return togglePublished(adminToggle.dataset.adminToggle);
+const adminDelete=e.target.closest("[data-admin-delete]");
+if(adminDelete)return deleteSpot(adminDelete.dataset.adminDelete);
+const adminSortBtn=e.target.closest("[data-admin-sort]");
+if(adminSortBtn){const key=adminSortBtn.dataset.adminSort;
+if(adminSort.key===key)adminSort.dir*=-1;else adminSort={key,dir:key==="name"||key==="region"||key==="theme"?1:-1};
+renderAdminTable();return;}
+const hotCard=e.target.closest("[data-hot]");
+if(hotCard){const s=spotById[hotCard.dataset.hot];
+if(s){frontFilters.search=s.name.toLowerCase();$("#frontSearch").value=s.name;renderFrontSpots();}}
 const chip=e.target.closest("[data-chip]");
 if(chip){const[dim,val]=chip.dataset.chip.split(":");toggleFilter(dim,dim==="month"?+val:val);return;}
 const chart=e.target.closest("[data-chart]");
@@ -500,7 +958,7 @@ const[id]=state.plan[d].splice(i,1); state.plan[nd].push(id); renderPlanner(); r
 const rm=e.target.closest("[data-remove]");
 if(rm){const[d,i]=rm.dataset.remove.split(":").map(Number);
 const[id]=state.plan[d].splice(i,1); renderPlanner(); refreshSpots();
-toast(`已移除「${spotById[id].name}」`); return;}
+toast(`已移除「${spotById[id]?spotById[id].name:id}」`); return;}
 const go=e.target.closest("[data-goto]");
 if(go){const id=go.dataset.goto;const el=document.getElementById("spot-"+id);
 if(el){el.scrollIntoView({behavior:"smooth",block:"center"});
@@ -524,6 +982,54 @@ renderPlanner(); refreshSpots(); toast("行程已清空");
 });
 $("#exportBtn").addEventListener("click",exportText);
 $("#printBtn").addEventListener("click",()=>window.print());
+/* ---------- 前台篩選事件 ---------- */
+$("#frontRegion").addEventListener("change",e=>{frontFilters.region=e.target.value;renderFrontSpots();});
+$("#frontTheme").addEventListener("change",e=>{frontFilters.theme=e.target.value;renderFrontSpots();});
+$("#frontSearch").addEventListener("input",e=>{frontFilters.search=e.target.value.trim().toLowerCase();renderFrontSpots();});
+$("#frontSort").addEventListener("change",e=>{frontFilters.sort=e.target.value;renderFrontSpots();});
+/* ---------- 後臺事件 ---------- */
+$("#adminSearch").addEventListener("input",e=>{adminFilters.search=e.target.value.trim().toLowerCase();renderAdminTable();});
+$("#adminStatus").addEventListener("change",e=>{adminFilters.status=e.target.value;renderAdminTable();});
+$("#adminClearFilter").addEventListener("click",()=>{
+adminFilters.region=adminFilters.theme=adminFilters.pop=adminFilters.price=adminFilters.missing=null;
+adminFilters.search="";adminFilters.status="all";
+$("#adminSearch").value="";$("#adminStatus").value="all";renderAdmin();});
+$("#adminNewBtn").addEventListener("click",()=>openEditor(null));
+$("#adminExportBtn").addEventListener("click",downloadExport);
+$("#adminResetBtn").addEventListener("click",()=>{closeEditor();resetSpots();});
+$("#adminImportBtn").addEventListener("click",()=>$("#adminImportFile").click());
+$("#adminImportFile").addEventListener("change",e=>{
+const file=e.target.files&&e.target.files[0]; e.target.value="";
+if(!file)return;
+const reader=new FileReader();
+reader.onload=()=>{
+try{
+const data=JSON.parse(reader.result);
+const list=Array.isArray(data)?data:(data&&data.spots);
+if(!Array.isArray(list)||!list.length){toast("匯入失敗：找不到景點資料");return;}
+if(!confirm(`匯入 ${list.length} 個景點將覆蓋目前本機資料，確定嗎？`))return;
+const n=importData(data);
+toast(n?`已匯入 ${n} 個景點`:"匯入失敗：資料格式不正確");
+}catch(err){toast("匯入失敗：JSON 格式錯誤");}
+};
+reader.readAsText(file);
+});
+$("#adminClearLog").addEventListener("click",()=>{
+if(!adminLog.length){toast("操作紀錄已經是空的");return;}
+if(!confirm("確定要清除全部操作紀錄嗎？"))return;
+adminLog=[];try{localStorage.removeItem(LOG_KEY);}catch(e){}
+renderAdmin();toast("操作紀錄已清除");});
+$("#adminEditorCancel").addEventListener("click",closeEditor);
+$("#adminEditorCancel2").addEventListener("click",closeEditor);
+$("#adminForm").addEventListener("submit",e=>{
+e.preventDefault();
+const raw=readEditorSpot();
+if(!raw.name||!raw.region||!raw.theme){toast("請填寫景點名稱、地區與主題");return;}
+const saved=applySpotEdit(raw,!editingId);
+if(saved){closeEditor();toast(`已儲存「${saved.name}」，前台與分析儀表板已同步更新`);}
+});
 /* ---------- 初始化 ---------- */
 ensureDays();
-renderDashboard(); renderRoutes(); renderPlanner();
+renderAll();
+applyHash();
+if(typeof window!=="undefined"&&window.addEventListener)window.addEventListener("hashchange",applyHash);
