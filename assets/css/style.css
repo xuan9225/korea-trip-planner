@@ -319,3 +319,73 @@ a{color:inherit}
   #view-home{display:block!important}
   .view-nav{display:none!important}
 }
+
+/* ===== 內容擴充：美食／四季節慶／攻略／FAQ／景點詳情彈窗 ===== */
+.food-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.2rem}
+.food-card{background:#fff;border-radius:var(--radius);padding:1.4rem;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:.5rem}
+.food-icon{font-size:2rem}
+.food-card h3{color:var(--navy)}
+.food-card p{color:var(--muted);font-size:.93rem;flex:1}
+.food-meta{display:flex;flex-direction:column;gap:.2rem;font-size:.85rem;font-weight:700;color:var(--coral-dark)}
+.food-meta span:last-child{color:var(--muted);font-weight:600}
+.season-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.2rem;margin-bottom:1.6rem}
+.season-card{border-radius:var(--radius);padding:1.5rem 1.4rem;box-shadow:var(--shadow);background:#fff;border-top:6px solid var(--teal)}
+.season-card.spring{border-top-color:#f4a7c3}.season-card.summer{border-top-color:#0e9594}
+.season-card.autumn{border-top-color:#e07a2f}.season-card.winter{border-top-color:#5b8ec4}
+.season-card h3{color:var(--navy);margin-bottom:.5rem}
+.season-card p{color:var(--muted);font-size:.93rem;margin-bottom:.7rem}
+.season-card ul{list-style:none;display:flex;flex-direction:column;gap:.3rem;font-size:.9rem}
+.season-card li::before{content:"▸ ";color:var(--coral);font-weight:800}
+.festival-table,.budget-table{border-collapse:collapse;width:100%;min-width:560px;font-size:.93rem;background:#fff}
+.festival-table th,.festival-table td,.budget-table th,.budget-table td{padding:.6rem .8rem;border-bottom:1px solid var(--line);text-align:left}
+.festival-table thead th,.budget-table thead th{background:var(--sand);color:var(--navy)}
+.budget-table{min-width:420px}
+.guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.3rem;margin-bottom:1.6rem}
+.guide-card{background:#fff;border-radius:var(--radius);padding:1.5rem 1.4rem;box-shadow:var(--shadow)}
+.guide-card h3{color:var(--navy);margin-bottom:.8rem}
+.guide-card ul{list-style:none;display:flex;flex-direction:column;gap:.6rem;font-size:.93rem;color:var(--ink)}
+.guide-card li{padding-left:1.1rem;position:relative}
+.guide-card li::before{content:"•";position:absolute;left:0;color:var(--teal);font-weight:800}
+.phrase-panel{margin-top:.4rem}
+.phrase-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.9rem;margin-top:1rem}
+.phrase{background:var(--sand);border-radius:12px;padding:.9rem 1.1rem;display:flex;flex-direction:column;gap:.2rem}
+.phrase strong{font-size:1.12rem;color:var(--navy)}
+.phrase span{font-size:.88rem;color:var(--muted)}
+.faq-list{display:flex;flex-direction:column;gap:.8rem;max-width:900px}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem 1.3rem;box-shadow:var(--shadow)}
+.faq-item summary{cursor:pointer;font-weight:800;color:var(--navy);font-size:1.02rem}
+.faq-item summary:hover{color:var(--coral)}
+.faq-item p{margin-top:.7rem;color:var(--muted);font-size:.95rem}
+.route-meta{display:flex;flex-wrap:wrap;gap:.4rem .9rem;font-size:.85rem;font-weight:700;color:var(--navy)}
+.route-note{display:block;font-size:.82rem;color:var(--muted);margin-left:1rem}
+.spot-actions{display:inline-flex;gap:.45rem;flex-wrap:wrap;justify-content:flex-end}
+.upgrade-notice{background:#e6f4f3;border-color:var(--teal);color:#0b4f4e}
+/* 景點詳情彈窗 */
+body.modal-open{overflow:hidden}
+.spot-modal{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:1rem}
+.spot-modal[hidden]{display:none!important}
+.modal-backdrop{position:absolute;inset:0;background:rgba(11,26,41,.68);backdrop-filter:blur(3px)}
+.modal-card{position:relative;background:#fff;border-radius:20px;max-width:760px;width:100%;max-height:92vh;overflow-y:auto;box-shadow:var(--shadow-lg)}
+.modal-close{position:absolute;top:.9rem;right:.9rem;z-index:3;width:40px;height:40px;border:none;border-radius:50%;background:rgba(11,26,41,.72);color:#fff;font-size:1.05rem;cursor:pointer}
+.modal-close:hover{background:var(--coral)}
+.modal-photo{position:relative;aspect-ratio:16/8;overflow:hidden;border-radius:20px 20px 0 0}
+.modal-photo img{width:100%;height:100%;object-fit:cover}
+.modal-body{padding:1.5rem 1.7rem 1.8rem;display:flex;flex-direction:column;gap:.7rem}
+.modal-body h3{font-size:1.6rem;color:var(--navy)}
+.modal-body h3 .ko{font-size:1rem;color:var(--muted);font-weight:600;margin-left:.5rem}
+.modal-body h4{color:var(--navy);margin-top:.5rem}
+.modal-body p{color:var(--ink);font-size:.96rem}
+.modal-desc{color:var(--muted)!important}
+.modal-highlights{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.45rem .9rem;font-size:.94rem}
+.modal-highlights li{padding-left:1.2rem;position:relative}
+.modal-highlights li::before{content:"✦";position:absolute;left:0;color:var(--coral)}
+.modal-meta{margin-top:.6rem}
+.modal-actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:.8rem}
+@media(max-width:600px){
+  .modal-highlights{grid-template-columns:1fr}
+  .modal-body{padding:1.2rem}
+  .spot-actions{justify-content:flex-start}
+}
+@media print{
+  .spot-modal,#food,#seasons,#guide,#faq{display:none!important}
+}
