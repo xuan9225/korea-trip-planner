@@ -397,6 +397,67 @@
     <p>用儀表板方式管理景點內容：KPI、內容分析圖表、資料品質檢查與景點管理表格，編輯即時反映到前台網站與分析儀表板。</p>
   </div>
 
+  <!-- 後臺登入閘門：未登入只顯示登入/首次設置，不渲染管理內容 -->
+  <div class="admin-login-gate" id="adminLoginGate" hidden>
+    <div class="admin-login-card dash-panel">
+      <div class="admin-login-icon" aria-hidden="true">🔐</div>
+      <h3 id="adminGateTitle">後臺管理登入</h3>
+      <p class="chart-note" id="adminGateDesc">請輸入管理員帳號密碼登入後臺。</p>
+
+      <form id="adminSetupForm" class="admin-auth-form" hidden>
+        <label>管理員帳號
+          <input id="setupUsername" autocomplete="username" placeholder="自訂帳號（2–30 字）" maxlength="30">
+        </label>
+        <label>設定密碼
+          <input id="setupPassword" type="password" autocomplete="new-password" placeholder="至少 8 碼">
+        </label>
+        <div class="pw-strength" aria-live="polite">
+          <div class="pw-strength-bar"><span id="setupStrengthFill"></span></div>
+          <span class="pw-strength-label" id="setupStrengthLabel">密碼強度：—</span>
+        </div>
+        <label>確認密碼
+          <input id="setupPasswordConfirm" type="password" autocomplete="new-password" placeholder="再次輸入密碼">
+        </label>
+        <p class="auth-error" id="setupError" role="alert" hidden></p>
+        <button class="btn btn-primary auth-submit" type="submit">設置帳號並登入後臺</button>
+      </form>
+
+      <form id="adminLoginForm" class="admin-auth-form" hidden>
+        <label>管理員帳號
+          <input id="loginUsername" autocomplete="username" placeholder="輸入帳號">
+        </label>
+        <label>密碼
+          <input id="loginPassword" type="password" autocomplete="current-password" placeholder="輸入密碼">
+        </label>
+        <p class="auth-error" id="loginError" role="alert" hidden></p>
+        <p class="auth-lock" id="adminLockMsg" role="alert" hidden></p>
+        <button class="btn btn-primary auth-submit" id="adminLoginSubmit" type="submit">登入後臺</button>
+        <button class="link-btn auth-forgot" id="adminForgotBtn" type="button">忘記密碼？重設管理員帳號</button>
+        <div class="auth-reset-box" id="adminGateResetBox" hidden>
+          <p>重設會清除目前的管理員帳號，回到首次設置流程；<strong>景點資料與編輯紀錄不受影響</strong>。請在下方輸入「重設」二字確認。</p>
+          <label>確認文字
+            <input id="adminGateResetConfirmText" placeholder="輸入：重設">
+          </label>
+          <p class="auth-error" id="adminGateResetError" role="alert" hidden></p>
+          <div class="form-actions">
+            <button class="btn btn-small btn-danger" id="adminGateResetBtn" type="button">確認重設帳號</button>
+            <button class="btn btn-small btn-outline-dark" id="adminGateResetCancel" type="button">取消</button>
+          </div>
+        </div>
+      </form>
+
+      <div class="admin-notice auth-security-note" role="note">
+        <strong>安全說明：</strong>本站是 GitHub Pages 靜態網站，沒有伺服器後端。此登入為<strong>本機存取閘門</strong>：帳號與密碼雜湊（SHA-256＋隨機 salt，不存明文）只存在這台瀏覽器，換瀏覽器或裝置需重新設置帳號；真正的安全驗證需後端伺服器。忘記密碼可用上方「重設管理員帳號」清除後重新設置，本機景點資料仍會保留。
+      </div>
+    </div>
+  </div>
+
+  <div id="adminContent" hidden>
+  <div class="admin-session-bar dash-panel">
+    <span>目前登入帳號：<strong id="adminCurrentUser">—</strong></span>
+    <button class="btn btn-small btn-outline-dark" id="adminLogoutBtn" type="button">登出</button>
+  </div>
+
   <div class="admin-notice" role="note">
     <strong>本機管理介面說明：</strong>本站部署在 GitHub Pages 靜態網站，沒有伺服器後端。後臺編輯會先存在這台瀏覽器的 localStorage，只影響目前這台裝置的顯示；要正式發布上線，請用「匯出 JSON」把資料交給管理者寫回網站程式後重新部署。
   </div>
@@ -508,6 +569,40 @@
     </form>
   </div>
 
+
+  <div class="dash-panel admin-account-panel">
+    <div class="panel-head"><h3>帳號管理</h3></div>
+    <p class="chart-note">管理員帳號只存在這台瀏覽器（密碼以 SHA-256＋隨機 salt 雜湊儲存，不存明文）。登入狀態存在 sessionStorage，關閉分頁或瀏覽器後需重新登入。</p>
+    <div class="account-grid">
+      <form id="adminChangeUsernameForm" class="admin-auth-form">
+        <h4>變更帳號名稱</h4>
+        <label>新帳號名稱<input id="newUsername" autocomplete="username" placeholder="2–30 字" maxlength="30"></label>
+        <label>目前密碼（驗證）<input id="usernameCurrentPassword" type="password" autocomplete="current-password" placeholder="輸入目前密碼"></label>
+        <p class="auth-error" id="changeUsernameError" role="alert" hidden></p>
+        <button class="btn btn-small btn-primary" type="submit">變更帳號</button>
+      </form>
+      <form id="adminChangePasswordForm" class="admin-auth-form">
+        <h4>修改密碼</h4>
+        <label>目前密碼<input id="currentPassword" type="password" autocomplete="current-password" placeholder="輸入目前密碼"></label>
+        <label>新密碼<input id="newPassword" type="password" autocomplete="new-password" placeholder="至少 8 碼"></label>
+        <div class="pw-strength" aria-live="polite">
+          <div class="pw-strength-bar"><span id="newStrengthFill"></span></div>
+          <span class="pw-strength-label" id="newStrengthLabel">密碼強度：—</span>
+        </div>
+        <label>確認新密碼<input id="newPasswordConfirm" type="password" autocomplete="new-password" placeholder="再次輸入新密碼"></label>
+        <p class="auth-error" id="changePasswordError" role="alert" hidden></p>
+        <button class="btn btn-small btn-primary" type="submit">修改密碼</button>
+      </form>
+      <div class="admin-auth-form danger-zone">
+        <h4>重設管理員帳號</h4>
+        <p class="chart-note">清除目前帳號密碼，回到首次設置流程。只清除登入帳號，<strong>不影響景點資料與編輯紀錄</strong>。請輸入「重設」二字確認。</p>
+        <label>確認文字<input id="adminResetConfirmText" placeholder="輸入：重設"></label>
+        <p class="auth-error" id="adminResetError" role="alert" hidden></p>
+        <button class="btn btn-small btn-danger" id="adminResetAccountBtn" type="button">重設管理員帳號</button>
+      </div>
+    </div>
+  </div>
+
   <div class="dash-panel admin-log-panel">
     <div class="panel-head">
       <h3>操作紀錄</h3>
@@ -516,6 +611,7 @@
     <p class="chart-note">本機編輯、新增、刪除、上下架、匯入與還原的紀錄（存在 localStorage）。</p>
     <ul class="admin-log" id="adminLog"></ul>
   </div>
+  </div><!-- /adminContent -->
 </section>
 </div><!-- /view-admin -->
 </main>
