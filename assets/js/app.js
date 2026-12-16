@@ -16,14 +16,48 @@ const DEFAULT_SPOTS = [
  {id:"jeonju-hanok",name:"全州韓屋村",ko:"전주한옥마을",region:"全州",theme:"歷史古蹟",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/20240727_Jeonju_Hanok_Village_001.jpg/1280px-20240727_Jeonju_Hanok_Village_001.jpg",hours:4,cost:0,costLabel:"免費參觀（體驗另計）",transport:"全州站搭公車或計程車約15分鐘",season:"春秋最佳",hot:false,desc:"七百多棟韓屋的完整聚落，穿韓服逛老街、吃全州拌飯，適合安排一晚韓屋住宿體驗。"},
  {id:"suwon-hwaseong",name:"水原華城",ko:"수원화성",region:"水原",theme:"歷史古蹟",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Hwaseong_Fortress_01.jpg/1280px-Hwaseong_Fortress_01.jpg",hours:3,cost:1000,costLabel:"門票約 ₩1,000",transport:"首爾搭地鐵1號線至水原站轉公車",season:"春秋最佳",hot:false,desc:"正祖大王建造的世界遺產城郭，沿著城牆散步一圈，長安門與華虹門夜景尤其動人，首爾近郊一日遊首選。"},
  {id:"songdo",name:"松島中央公園",ko:"송도센트럴파크",region:"仁川",theme:"城市夜景",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Songdo_Convensia_and_Central_Park_View.jpg/1280px-Songdo_Convensia_and_Central_Park_View.jpg",hours:2,cost:0,costLabel:"免費（遊船另計）",transport:"仁川地鐵1號線中央公園站",season:"春夏秋最佳",hot:false,desc:"未來城市松島的綠色心臟，人工水道與摩天大樓倒影相映，離仁川機場近，適合轉機或首末日安排。"}
+ ,{id:"changdeokgung",name:"昌德宮與後苑",ko:"창덕궁",region:"首爾",theme:"歷史古蹟",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Biwon_Huwon_of_Changdeokgung.jpg/1280px-Biwon_Huwon_of_Changdeokgung.jpg",hours:3,cost:8000,costLabel:"宮殿＋後苑約 ₩8,000",transport:"地鐵3號線安國站3號出口",season:"春秋最佳",hot:true,desc:"世界遺產古宮，後苑（秘苑）亭台池塘與自然山勢相融，是首爾五大宮中最具韓國庭園之美的一座。"}
+ ,{id:"gwangjang",name:"廣藏市場",ko:"광장시장",region:"首爾",theme:"購物美食",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Gwangjang_Market%2C_Seoul_02.jpg/1280px-Gwangjang_Market%2C_Seoul_02.jpg",hours:2,cost:0,costLabel:"免費逛市場（餐飲另計）",transport:"地鐵1號線鐘路5街站8號出口",season:"四季皆宜",hot:true,desc:"首爾最古老的傳統市場之一，綠豆煎餅、麻藥飯捲、生拌牛肉排隊名店雲集，吃貨必朝聖。"}
+ ,{id:"starfield",name:"星空圖書館 COEX",ko:"별마당도서관",region:"首爾",theme:"文化藝術",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Seoul%2C_Gangnam_District%2C_COEX_Mall%2C_Starfield_Library.jpg/1280px-Seoul%2C_Gangnam_District%2C_COEX_Mall%2C_Starfield_Library.jpg",hours:1.5,cost:0,costLabel:"免費參觀",transport:"地鐵2號線三成站或9號線奉恩寺站",season:"四季皆宜，雨天首選",hot:false,desc:"江南 COEX Mall 中央的巨型書牆圖書館，13 公尺高書架超壯觀，是首爾最熱門的室內打卡點之一。"}
+ ,{id:"yeouido",name:"汝矣島漢江公園",ko:"여의도한강공원",region:"首爾",theme:"自然風光",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Yeouido2025.jpg/1280px-Yeouido2025.jpg",hours:2.5,cost:0,costLabel:"免費（租借腳踏車另計）",transport:"地鐵5號線汝矣渡口站",season:"春櫻秋野餐",hot:false,desc:"漢江邊的城市綠洲，春天櫻花大道、秋天野餐與夕陽，體驗首爾人最道地的週末生活。"}
+ ,{id:"jagalchi",name:"札嘎其市場",ko:"자갈치시장",region:"釜山",theme:"購物美食",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Jagalchi_Market_02.jpg/1280px-Jagalchi_Market_02.jpg",hours:2,cost:0,costLabel:"免費逛市場（餐飲另計）",transport:"地鐵1號線札嘎其站10號出口",season:"四季皆宜",hot:false,desc:"韓國最大海鮮市場，現撈海鮮現點現做，帝王蟹、生魚片與海鮮湯一次滿足，港都豪邁吃法。"}
+ ,{id:"taejongdae",name:"太宗台",ko:"태종대",region:"釜山",theme:"自然風光",img:"https://upload.wikimedia.org/wikipedia/commons/4/47/Korea-Busan-Taejongdae-03.jpg",hours:2.5,cost:0,costLabel:"免費（遊園列車另計）",transport:"釜山站搭公車約40分鐘",season:"春秋最佳",hot:false,desc:"影島南端海蝕懸崖公園，松林、燈塔與開闊海景，天氣好時還能遠眺日本對馬島。"}
+ ,{id:"songdo-skywalk",name:"松島天空步道與海上纜車",ko:"송도구름산책로",region:"釜山",theme:"城市夜景",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Songdo_Cloud_Trails_Skywalk_Songdo_Beach_Busan_%2830809005967%29.jpg/1280px-Songdo_Cloud_Trails_Skywalk_Songdo_Beach_Busan_%2830809005967%29.jpg",hours:2,cost:17000,costLabel:"海上纜車約 ₩17,000",transport:"地鐵1號線南浦站轉公車或計程車",season:"春秋最佳，夕陽最美",hot:false,desc:"沿著海岸延伸的雲端散步路，搭海上纜車橫越松島海灣，腳下是碧藍大海與彩色消波塊。"}
+ ,{id:"huinnyeoul",name:"白淺灘文化村",ko:"흰여울문화마을",region:"釜山",theme:"文化藝術",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/%ED%9D%B0%EC%97%AC%EC%9A%B8%EB%A7%88%EC%9D%84.jpg/1280px-%ED%9D%B0%EC%97%AC%EC%9A%B8%EB%A7%88%EC%9D%84.jpg",hours:2,cost:0,costLabel:"免費參觀",transport:"地鐵1號線南浦站轉公車至影島",season:"春秋最佳，黃昏最美",hot:false,desc:"依山面海的白色小村，沿海步道與文青咖啡廳林立，被稱為釜山的聖托里尼，電影取景熱點。"}
+ ,{id:"hallasan",name:"漢拏山國立公園",ko:"한라산",region:"濟州",theme:"自然風光",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Wooden_staircase_along_Yeongsil_Trail_with_the_mountains_of_Hallasan_Park_Jeju_Island_South_Korea.jpg/1280px-Wooden_staircase_along_Yeongsil_Trail_with_the_mountains_of_Hallasan_Park_Jeju_Island_South_Korea.jpg",hours:6,cost:0,costLabel:"免費（部分登頂路線需預約）",transport:"濟州市區搭公車至登山口",season:"春杜鵑秋楓冬雪",hot:true,desc:"韓國最高峰，海拔 1,947 公尺火山，靈室、御里牧步道四季景色分明，是濟州島的精神象徵。"}
+ ,{id:"udo",name:"牛島",ko:"우도",region:"濟州",theme:"自然風光",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Udo%2C_Jeju_Province%2C_South_Korea_07.jpg/1280px-Udo%2C_Jeju_Province%2C_South_Korea_07.jpg",hours:4,cost:10000,costLabel:"渡輪來回約 ₩10,000",transport:"城山港搭渡輪約15分鐘",season:"春夏秋最佳",hot:false,desc:"濟州東邊的珊瑚小島，騎電動車環島看燈塔、珊瑚沙灘與花生冰淇淋，慢活半日遊首選。"}
+ ,{id:"hyeopjae",name:"挾才海水浴場",ko:"협재해수욕장",region:"濟州",theme:"自然風光",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Hyeopjae.jpg/1280px-Hyeopjae.jpg",hours:2.5,cost:0,costLabel:"免費（陽傘租借另計）",transport:"濟州市外巴士或自駕約50分鐘",season:"夏季玩水、夕陽全年",hot:false,desc:"濟州西岸翡翠色海水與白色沙灘，對望飛揚島，夕陽沉入海平面的畫面被譽為濟州最美。"}
+ ,{id:"daereungwon",name:"大陵苑古墳群",ko:"대릉원",region:"慶州",theme:"歷史古蹟",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Trees_surrounded_by_grassy_tumuli_at_sunset_in_Daereungwon_Tomb_Complex_of_Gyeongju_in_South_Korea.jpg/1280px-Trees_surrounded_by_grassy_tumuli_at_sunset_in_Daereungwon_Tomb_Complex_of_Gyeongju_in_South_Korea.jpg",hours:1.5,cost:3000,costLabel:"門票約 ₩3,000",transport:"慶州高速巴士站步行約15分鐘",season:"春秋最佳",hot:false,desc:"新羅王族的草丘古墳群，天馬塚出土金冠，綠色山丘與古樹構成慶州最標誌性的風景。"}
+ ,{id:"donggung",name:"東宮與月池",ko:"동궁과월지",region:"慶州",theme:"歷史古蹟",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Water_reflection_of_Donggung_Palace_in_Wolji_Pond_at_blue_hour_in_Gyeongju_South_Korea.jpg/1280px-Water_reflection_of_Donggung_Palace_in_Wolji_Pond_at_blue_hour_in_Gyeongju_South_Korea.jpg",hours:1.5,cost:3000,costLabel:"門票約 ₩3,000",transport:"慶州市區公車或計程車約10分鐘",season:"四季皆宜，夜景必看",hot:true,desc:"新羅太子宮殿遺址，夜晚燈光倒映月池水面，是韓國夜景攝影的代表作，務必黃昏入場。"}
+ ,{id:"nami",name:"南怡島",ko:"남이섬",region:"江原道",theme:"自然風光",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Winter_Sonata_Nami_Island.jpg/1280px-Winter_Sonata_Nami_Island.jpg",hours:4,cost:16000,costLabel:"入島船票約 ₩16,000",transport:"ITX至加平站轉公車至渡口",season:"四季皆美，秋冬最浪漫",hot:true,desc:"《冬季戀歌》拍攝地，水杉大道與銀杏林四季換裝，是首爾近郊最受歡迎的一日遊島嶼。"}
+ ,{id:"seoraksan",name:"雪嶽山國立公園",ko:"설악산",region:"江原道",theme:"自然風光",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Dinosaur_Ridge_of_Seoraksan.jpg/1280px-Dinosaur_Ridge_of_Seoraksan.jpg",hours:5,cost:0,costLabel:"免費（纜車另計約 ₩15,000）",transport:"首爾高速巴士至束草約2.5小時",season:"秋楓最盛、冬雪壯觀",hot:false,desc:"韓國最壯麗的山岳，奇岩峭壁與楓紅溪谷，搭權金城纜車輕鬆登高，秋天人潮洶湧請早出發。"}
+ ,{id:"suncheonman",name:"順天灣濕地",ko:"순천만습지",region:"全羅南道",theme:"自然風光",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/%EC%88%9C%EC%B2%9C%EB%A7%8C%EC%8A%B5%EC%A7%80.jpg/1280px-%EC%88%9C%EC%B2%9C%EB%A7%8C%EC%8A%B5%EC%A7%80.jpg",hours:3,cost:8000,costLabel:"門票約 ₩8,000",transport:"順天站搭公車約30分鐘",season:"秋蘆葦金黃最美",hot:false,desc:"世界五大沿岸濕地之一，廣闊蘆葦原與 S 形水道，龍山展望台的夕陽是韓國攝影師的聖地。"}
+ ,{id:"everland",name:"愛寶樂園",ko:"에버랜드",region:"京畿道",theme:"主題樂園",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/T_Express_Everland_Resort.jpg/1280px-T_Express_Everland_Resort.jpg",hours:7,cost:62000,costLabel:"一日券約 ₩62,000（依日期浮動）",transport:"江南站搭5002巴士或地鐵愛寶線",season:"春鬱金香秋萬聖冬燈節",hot:true,desc:"韓國最大主題樂園，木造雲霄飛車 T Express、野生動物園與四季花園，親子與情侶整天玩不完。"}
+ ,{id:"gongsanseong",name:"公州公山城",ko:"공산성",region:"忠清南道",theme:"歷史古蹟",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/%EA%B3%B5%EC%82%B0%EC%84%B1%EC%9D%98_%EA%B0%80%EC%9D%84_%ED%95%98%EB%8A%98.jpg/1280px-%EA%B3%B5%EC%82%B1%EC%84%B1%EC%9D%98_%EA%B0%80%EC%9D%84_%ED%95%98%EB%8A%98.jpg",hours:2,cost:3000,costLabel:"門票約 ₩3,000",transport:"公州綜合巴士站搭公車或計程車",season:"春秋最佳",hot:false,desc:"百濟熊津時期的王城，沿錦江而建的城牆步道清幽，世界遺產百濟歷史遺跡地區的核心景點。"}
+
 ];
 const ROUTES = [
- {id:"route3",days:3,title:"首爾經典 3 天",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Front_view_of_the_Imperial_Throne_Hall_Geunjeongjeon_at_Gyeongbokgung_Palace_with_blue_sky_in_Seoul.jpg/1280px-Front_view_of_the_Imperial_Throne_Hall_Geunjeongjeon_at_Gyeongbokgung_Palace_with_blue_sky_in_Seoul.jpg",desc:"第一次去韓國的精華版：古宮、老街、夜景與購物一次到位，住明洞或弘大最方便。",
+ {id:"route3",days:3,title:"首爾經典 3 天",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Front_view_of_the_Imperial_Throne_Hall_Geunjeongjeon_at_Gyeongbokgung_Palace_with_blue_sky_in_Seoul.jpg/1280px-Front_view_of_the_Imperial_Throne_Hall_Geunjeongjeon_at_Gyeongbokgung_Palace_with_blue_sky_in_Seoul.jpg",desc:"第一次去韓國的精華版：古宮、老街、夜景與購物一次到位，住明洞或弘大最方便。",audience:"第一次訪韓、長輩同行",budget:"門票約 ₩24,000／人",dayNotes:["古宮與韓屋老街，穿韓服拍照","購物商圈＋首爾塔夜景","弘大文青街區與機場巴士返程"],
   plan:[["gyeongbokgung","bukchon","insadong"],["myeongdong","dongdaemun","namsan-tower"],["hongdae"]]},
- {id:"route5",days:5,title:"首爾＋釜山 5 天",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Haeundae_Beach_in_Busan.jpg/1280px-Haeundae_Beach_in_Busan.jpg",desc:"KTX 南下釜山看海，城市與海岸雙享受，是台灣旅客回訪率最高的組合。",
+ {id:"route5",days:5,title:"首爾＋釜山 5 天",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Haeundae_Beach_in_Busan.jpg/1280px-Haeundae_Beach_in_Busan.jpg",desc:"KTX 南下釜山看海，城市與海岸雙享受，是台灣旅客回訪率最高的組合。",audience:"情侶、朋友小旅行",budget:"門票約 ₩26,000／人（不含 KTX）",dayNotes:["首爾古宮與明洞","仁寺洞、DDP 與首爾塔","弘大逛街，傍晚 KTX 南下釜山","海雲台與甘川洞文化村","松島散步後返程"],
   plan:[["gyeongbokgung","bukchon","myeongdong"],["insadong","dongdaemun","namsan-tower"],["hongdae"],["haeundae","gamcheon"],["songdo"]]},
- {id:"route7",days:7,title:"韓國全覽 7 天",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Seongsan_Ilchulbong_from_the_air.jpg/1280px-Seongsan_Ilchulbong_from_the_air.jpg",desc:"首爾、慶州千年古都再飛濟州火山島，歷史、城市與自然一次集滿，適合長假深度遊。",
+ {id:"route7",days:7,title:"韓國全覽 7 天",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Seongsan_Ilchulbong_from_the_air.jpg/1280px-Seongsan_Ilchulbong_from_the_air.jpg",desc:"首爾、慶州千年古都再飛濟州火山島，歷史、城市與自然一次集滿，適合長假深度遊。",audience:"長假深度遊、歷史愛好者",budget:"門票約 ₩32,000／人（不含國內線）",dayNotes:["首爾古宮老街","明洞購物與夜景","水原華城一日遊","慶州佛國寺千年古都","釜山海岸與彩色村","全州韓屋與拌飯","飛濟州登城山日出峰"],
   plan:[["gyeongbokgung","bukchon","insadong"],["myeongdong","namsan-tower"],["suwon-hwaseong","hongdae"],["bulguksa"],["haeundae","gamcheon"],["jeonju-hanok"],["seongsan"]]}
+ ,{id:"route-busan2",days:2,title:"釜山海港 2 日",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Gamcheon_Culture_Village.jpg/1280px-Gamcheon_Culture_Village.jpg",desc:"週末快閃釜山：彩色村、海鮮市場與海岸纜車，港都風情一次打包。",audience:"週末快閃、美食愛好者",budget:"門票約 ₩19,000／人",dayNotes:["甘川洞彩色村、札嘎其海鮮午餐、松島纜車夕陽","海雲台日出散步、白淺灘咖啡廳、太宗台海蝕崖"],
+  plan:[["gamcheon","jagalchi","songdo-skywalk"],["haeundae","huinnyeoul","taejongdae"]]}
+ ,{id:"route-jeju3",days:3,title:"濟州環島 3 日",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Wooden_staircase_along_Yeongsil_Trail_with_the_mountains_of_Hallasan_Park_Jeju_Island_South_Korea.jpg/1280px-Wooden_staircase_along_Yeongsil_Trail_with_the_mountains_of_Hallasan_Park_Jeju_Island_South_Korea.jpg",desc:"火山島東西岸全覽：漢拏山步道、牛島騎行與西岸夕陽，自駕最方便。",audience:"自駕旅客、自然愛好者",budget:"門票與船票約 ₩20,000／人",dayNotes:["漢拏山靈室步道、挾才海灘夕陽","城山日出峰看日出、牛島環島騎行","濟州市區採買柑橘伴手禮返程"],
+  plan:[["hallasan","hyeopjae"],["seongsan","udo"],["seongsan"]]}
+ ,{id:"route-history",days:4,title:"歷史文化之旅 4 日",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Water_reflection_of_Donggung_Palace_in_Wolji_Pond_at_blue_hour_in_Gyeongju_South_Korea.jpg/1280px-Water_reflection_of_Donggung_Palace_in_Wolji_Pond_at_blue_hour_in_Gyeongju_South_Korea.jpg",desc:"從朝鮮古宮到新羅千年古都，再走百濟王城，韓國三國歷史一次讀完。",audience:"歷史愛好者、長輩",budget:"門票約 ₩23,000／人",dayNotes:["景福宮、昌德宮後苑、北村韓屋","水原華城城牆散步","慶州佛國寺、大陵苑、東宮與月池夜景","公州公山城百濟王城"],
+  plan:[["gyeongbokgung","changdeokgung","bukchon"],["suwon-hwaseong"],["bulguksa","daereungwon","donggung"],["gongsanseong"]]}
+ ,{id:"route-food",days:3,title:"美食吃貨路線 3 日",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Gwangjang_Market%2C_Seoul_02.jpg/1280px-Gwangjang_Market%2C_Seoul_02.jpg",desc:"市場、小吃與名店巡禮：廣藏市場、明洞、弘大到全州拌飯，胃容量請先擴充。",audience:"吃貨、朋友揪團",budget:"餐飲每日約 ₩60,000–100,000／人",dayNotes:["廣藏市場綠豆煎餅、明洞小吃與烤肉","弘大烤肉與延南洞甜點","全州拌飯與豆芽湯飯、韓屋街小吃"],
+  plan:[["gwangjang","myeongdong"],["hongdae"],["jeonju-hanok"]]}
+ ,{id:"route-family",days:4,title:"親子同樂 4 日",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/T_Express_Everland_Resort.jpg/1280px-T_Express_Everland_Resort.jpg",desc:"樂園、漢江野餐與海灘，步調放慢、設施友善，帶孩子也能輕鬆玩。",audience:"親子家庭",budget:"門票約 ₩90,000／人（含樂園）",dayNotes:["愛寶樂園整天玩好玩滿","汝矣島漢江野餐、星空圖書館","南怡島小火車與水杉大道","明洞採買與首爾塔夜景"],
+  plan:[["everland"],["yeouido","starfield"],["nami"],["myeongdong","namsan-tower"]]}
+ ,{id:"route-shopping",days:3,title:"購物血拼 3 日",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Myeongdong_at_night.jpg/1280px-Myeongdong_at_night.jpg",desc:"美妝、服飾、文創與免稅店全攻略，行李箱記得預留一半空間。",audience:"購物愛好者、閨蜜旅行",budget:"購物預算自訂，記得辦退稅",dayNotes:["明洞美妝旗艦店、樂天免稅店","弘大獨立小店、延南洞文創","東大門設計廣場、廣藏市場棉被與伴手禮"],
+  plan:[["myeongdong"],["hongdae"],["dongdaemun","gwangjang"]]}
+ ,{id:"route-season",days:4,title:"賞櫻／賞楓季節限定 4 日",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Winter_Sonata_Nami_Island.jpg/1280px-Winter_Sonata_Nami_Island.jpg",desc:"春天追櫻、秋天追楓：汝矣島櫻花大道、南怡島與雪嶽山楓紅，季節對了美到犯規。",audience:"攝影愛好者、情侶",budget:"門票約 ₩31,000／人",dayNotes:["汝矣島櫻花大道／秋日漢江野餐","昌德宮後苑四季庭園","南怡島水杉與銀杏大道","雪嶽山楓紅或冬雪奇岩"],
+  plan:[["yeouido"],["changdeokgung","bukchon"],["nami"],["seoraksan"]]}
+
 ];
 /* ---------- 分析欄位擴充（編輯概估，僅供參考） ----------
 pop 熱門度 0-100｜months 適合月份｜env 室內/戶外/混合｜groups 適合族群｜transit 交通便利度 1-5 */
@@ -42,13 +76,71 @@ const EXTRA = {
 "jeonju-hanok":{pop:87,months:[4,5,9,10,11],env:"混合",groups:["親子","長輩","情侶"],transit:3},
 "suwon-hwaseong":{pop:78,months:[4,5,9,10],env:"戶外",groups:["長輩","背包客","親子"],transit:3},
 "songdo":{pop:75,months:[4,5,6,9,10],env:"戶外",groups:["情侶","親子","長輩"],transit:3}
+,"changdeokgung":{pop:91,months:[3,4,5,9,10,11],env:"戶外",groups:["長輩","情侶","親子"],transit:4}
+,"gwangjang":{pop:90,months:[1,2,3,4,5,6,7,8,9,10,11,12],env:"混合",groups:["背包客","情侶","長輩"],transit:5}
+,"starfield":{pop:86,months:[1,2,3,4,5,6,7,8,9,10,11,12],env:"室內",groups:["情侶","背包客","親子"],transit:4}
+,"yeouido":{pop:84,months:[3,4,5,9,10],env:"戶外",groups:["情侶","親子","背包客"],transit:4}
+,"jagalchi":{pop:85,months:[1,2,3,4,5,6,7,8,9,10,11,12],env:"混合",groups:["長輩","背包客","情侶"],transit:4}
+,"taejongdae":{pop:76,months:[4,5,9,10],env:"戶外",groups:["長輩","背包客","情侶"],transit:2}
+,"songdo-skywalk":{pop:83,months:[4,5,6,9,10],env:"戶外",groups:["情侶","親子"],transit:3}
+,"huinnyeoul":{pop:81,months:[4,5,9,10,11],env:"戶外",groups:["情侶","背包客"],transit:2}
+,"hallasan":{pop:92,months:[4,5,10,11,12,1,2],env:"戶外",groups:["背包客","情侶"],transit:2}
+,"udo":{pop:84,months:[4,5,6,9,10],env:"戶外",groups:["情侶","親子","背包客"],transit:2}
+,"hyeopjae":{pop:87,months:[6,7,8,9],env:"戶外",groups:["親子","情侶","背包客"],transit:2}
+,"daereungwon":{pop:80,months:[3,4,5,10,11],env:"戶外",groups:["長輩","親子","背包客"],transit:3}
+,"donggung":{pop:89,months:[3,4,5,9,10,11],env:"戶外",groups:["情侶","親子","長輩"],transit:3}
+,"nami":{pop:93,months:[4,5,10,11,12,1],env:"戶外",groups:["情侶","親子","長輩"],transit:3}
+,"seoraksan":{pop:88,months:[5,10,11,12,1,2],env:"戶外",groups:["背包客","長輩"],transit:2}
+,"suncheonman":{pop:79,months:[9,10,11],env:"戶外",groups:["背包客","情侶","長輩"],transit:2}
+,"everland":{pop:94,months:[4,5,9,10,11,12],env:"混合",groups:["親子","情侶"],transit:3}
+,"gongsanseong":{pop:70,months:[4,5,9,10],env:"戶外",groups:["長輩","背包客"],transit:2}
+
 };
-DEFAULT_SPOTS.forEach(s=>{Object.assign(s,EXTRA[s.id]); s.published=true;});
+/* ---------- 景點詳情擴充（故事、亮點、撇步、周邊美食等） ---------- */
+const DETAILS = {
+"gyeongbokgung":{story:"1395 年由朝鮮太祖李成桂興建，是朝鮮王朝的正宮（法宮），歷經壬辰倭亂焚毀與日治時期拆除，1990 年代起大規模復原，今日的勤政殿與光化門重現五百年前的王城氣象。",highlights:["光化門守門將換崗儀式（每日上午、下午各一場）","勤政殿與慶會樓池畔倒影","穿韓服免費入場，宮牆外拍照超上相","國立古宮博物館與民俗博物館免費參觀"],tips:"週二休館；韓服租借店集中在景福宮站與安國站一帶，建議開門就到避開人潮，換崗儀式提前 15 分鐘卡位。",food:"土俗村蔘雞湯、通仁市場油煎餅便當、北村手工餃子",bestTime:"上午 9–11 點光線最佳，換崗儀式前後",address:"首爾特別市鐘路區社稷路161",openHours:"09:00–18:00（依季節調整，週二休）"},
+"bukchon":{story:"位於景福宮與昌德宮之間，朝鮮時代是兩班貴族的住宅區，六百多年來保存完整的韓屋聚落，如今許多韓屋改建為茶館、工坊與民宿。",highlights:["北村八景拍照點，巷弄遠眺首爾塔","韓屋屋簷層層疊疊的經典畫面","傳統工坊體驗韓紙、刺繡與茶道","清晨藍調時刻的寧靜巷弄"],tips:"這裡是居民生活區，請輕聲慢行、勿闖入私人住宅；部分巷弄假日有參觀時間限制，請留意現場告示。",food:"北村手工餃子、安國站附近傳統茶館、仁寺洞韓定食",bestTime:"清晨或傍晚，避開正午人潮",address:"首爾特別市鐘路區北村路一帶",openHours:"全天開放（居民區請保持安靜）"},
+"myeongdong":{story:"朝鮮時代稱「明禮坊」，是漢陽城的商業中心；今日是韓國最具代表性的購物商圈，美妝品牌旗艦店與街頭小吃攤密度全韓最高。",highlights:["韓國美妝品牌一次逛齊，退稅方便","街頭小吃：雞蛋糕、糖葫蘆、烤龍蝦起司","明洞大教堂哥德式建築","夜晚霓虹與人潮的城市活力"],tips:"美妝店常有滿額贈與退稅服務，記得帶護照；小吃攤多收現金或刷卡，先問價格再點。",food:"明洞餃子（刀削麵）、王妃家烤肉、街頭小吃一條街",bestTime:"傍晚到夜晚最熱鬧",address:"首爾特別市中區明洞一帶",openHours:"店家多為 10:30–22:30"},
+"namsan-tower":{story:"1975 年啟用，原為電波塔，1980 年開放展望台後成為首爾地標；塔身燈光顏色會隨首爾空氣品質變化，藍色代表空氣良好。",highlights:["360 度展望台俯瞰首爾夜景","情侶鎖牆與愛心造型打卡點","南山纜車夜景","塔下八角亭與首爾城牆步道"],tips:"日落前 1 小時上山可同時看夕陽與夜景；纜車假日排隊久，可搭循環巴士上山。",food:"南山炸豬排一條街、明洞商圈晚餐",bestTime:"日落前後，夜景最美",address:"首爾特別市龍山區南山公園路105",openHours:"展望台約 10:00–23:00（依季節調整）"},
+"hongdae":{story:"因弘益大學美術系而興起的青年文化區，獨立樂團、街頭表演與設計小店在此發跡，是韓國流行文化與夜生活的發源地之一。",highlights:["週末街頭藝人表演與自由市場","獨立服飾、文創小店挖寶","延南洞咖啡街與京義線林道散步","夜晚酒吧與 Live House"],tips:"週五、週六夜晚最熱鬧；延南洞與上水站周邊比主街更文青，適合下午慢慢逛。",food:"弘大烤肉吃到飽、延南洞甜點咖啡、辣炒雞排",bestTime:"下午逛店、夜晚看表演",address:"首爾特別市麻浦區弘益路一帶",openHours:"店家多為 11:00–23:00，夜店至深夜"},
+"insadong":{story:"朝鮮時代是官署與兩班住宅區，後來成為古董與書畫交易中心，如今是首爾保存傳統工藝最完整的一條街。",highlights:["森吉街（Ssamzigil）螺旋式文創商場","韓紙、陶器、毛筆等傳統工藝品","巷弄裡的傳統茶館與韓定食","週末街頭藝術表演"],tips:"主街紀念品可比價，巷子裡的老店品質更好；買陶器請店家加強包裝並隨身攜帶。",food:"傳統茶館五味子茶、韓定食、仁寺洞餃子",bestTime:"上午人少，午後茶館休憩",address:"首爾特別市鐘路區仁寺洞街",openHours:"店家多為 10:00–21:00"},
+"dongdaemun":{story:"由建築師札哈哈蒂設計，2014 年開幕的流線型地標，建於舊東大門運動場原址，結合展覽、設計商店與時尚秀場。",highlights:["夜晚 LED 玫瑰花海（冬季）","國際設計展覽與快閃店","屋頂公園與未來感建築曲線","周邊東大門批發市場深夜購物"],tips:"展覽多需購票，戶外廣場免費；東大門服飾批發多在深夜營業，散客建議去零售商場。",food:"東大門一隻雞、廣藏市場步行可達",bestTime:"傍晚點燈後最美",address:"首爾特別市中區乙支路281",openHours:"戶外全天，展館約 10:00–19:00"},
+"haeundae":{story:"釜山最著名的海水浴場，1.5 公里弧形沙灘正對高樓天際線，每年夏季吸引上千萬遊客，也是釜山國際影展的周邊舞台。",highlights:["清晨日出與夜晚海雲台燈光","海雲台傳統市場海鮮與小吃","冬柏島散步道與 APEC 世峰樓","海邊咖啡廳看海發呆"],tips:"夏季陽傘與救生員區有管制範圍；非夏季來散步更清幽，海風大記得帶外套。",food:"海雲台市場海鮮湯、豬肉湯飯、釜山魚糕",bestTime:"清晨日出或傍晚夕陽",address:"釜山廣域市海雲台區海雲台海邊路264",openHours:"海灘全天開放，夏季游泳季有管制時段"},
+"gamcheon":{story:"1950 年代韓戰難民在此依山搭建房屋，2009 年「村莊美術計畫」將房屋漆成彩色、加入壁畫與裝置，搖身成為釜山最熱門的藝術村。",highlights:["小王子與沙漠狐狸雕像合影","彩色房子層層堆疊的全景展望台","巷弄壁畫與集章地圖探險","文創小店與海景咖啡廳"],tips:"坡道多、階梯陡，穿好走的鞋；買集章地圖按路線走不迷路，居民區請勿喧嘩。",food:"村內咖啡廳、土城站周邊釜山小吃",bestTime:"上午光線順，避開正午逆光",address:"釜山廣域市沙下區甘川洞一帶",openHours:"全天開放（商家約 09:00–18:00）"},
+"bulguksa":{story:"始建於 528 年、774 年大修完成的新羅古剎，供奉釋迦牟尼佛的佛國淨土，青雲橋、白雲橋與多寶塔、釋迦塔皆為國寶，1995 年列入世界文化遺產。",highlights:["青雲橋與白雲橋的千年石階","多寶塔與釋迦塔雙塔對望","櫻花與楓葉季的寺院色彩","與石窟庵同遊（車程約 15 分鐘）"],tips:"慶州市區搭公車約 40 分鐘；清晨遊客最少，寺內請保持安靜、勿跨越圍欄。",food:"佛國寺前山菜拌飯、慶州皇南麵包",bestTime:"清晨或平日上午",address:"慶尚北道慶州市佛國路385",openHours:"約 09:00–18:00（依季節調整）"},
+"seongsan":{story:"約十萬年前海底火山噴發形成的凝灰岩火山口，高 182 公尺，火山口直徑 600 公尺，2007 年列入世界自然遺產，是濟州最具代表性的地標。",highlights:["登頂俯瞰火山口與濟州東岸","日出時分的金色海面","山腳海女表演與現撈海鮮","遠眺牛島與城山港"],tips:"登頂約 30–40 分鐘，階梯較陡；看日出請查當日日出時間並提前出發，風大注意保暖。",food:"城山港海女之家海鮮、黑豬肉烤肉",bestTime:"清晨日出或上午晴天",address:"濟州特別自治道西歸浦市城山邑日出路284-12",openHours:"約 07:30–19:00（依季節調整，售票至日落前）"},
+"jeonju-hanok":{story:"全州是朝鮮王朝發源地，韓屋村保留 700 多棟傳統韓屋，是韓國規模最大的韓屋聚落，也是全州拌飯與韓紙工藝的故鄉。",highlights:["穿韓服逛韓屋老街拍照","慶基殿與全州鄉校","韓屋住宿體驗一晚","南川橋與滋滿壁畫村"],tips:"週末人潮多，住一晚韓屋可避開一日遊人潮；韓服租借多含髮型，記得比價。",food:"全州拌飯、豆芽湯飯、PNB 巧克力派、街頭串燒",bestTime:"清晨與夜晚燈火最有氛圍",address:"全羅北道全州市完山區麒麟大路99",openHours:"全天開放（商家約 09:00–21:00）"},
+"suwon-hwaseong":{story:"1796 年正祖大王為遷移父親思悼世子陵墓並建設新都市而築，融合東西方築城技術，1997 年列入世界文化遺產，城牆全長約 5.7 公里。",highlights:["長安門與華虹門夜景","沿城牆步行一圈的城郭風光","華城行宮與武藝表演","熱氣球俯瞰水原（需預約）"],tips:"從首爾搭地鐵 1 號線約 1 小時；城牆全程約 2–3 小時，挑長安門到華虹門精華段即可。",food:"水原排骨、水原炸雞一條街",bestTime:"傍晚走城牆看夜景",address:"京畿道水原市八達區正祖路825",openHours:"城牆全天，行宮約 09:00–18:00"},
+"songdo":{story:"仁川松島是填海造陸的國際新都市，中央公園以海水人工水道貫穿摩天大樓群，被譽為「韓國的曼哈頓」，也是許多韓劇取景地。",highlights:["人工水道遊船與獨木舟","G-Tower 展望台免費俯瞰全景","夜晚大樓燈光倒影","Tri-Bowl 與現代建築巡禮"],tips:"離仁川機場約 30 分鐘，適合抵達日或離境前安排；展望台假日不開放請先確認。",food:"松島現代百貨美食街、仁川唐人街炸醬麵",bestTime:"傍晚到夜晚燈光最美",address:"仁川廣域市延壽區松島一帶",openHours:"公園全天，遊船約 10:00–21:00"},
+"changdeokgung":{story:"1405 年興建的離宮，是朝鮮君王居住最久的宮殿，建築順應自然地勢，後苑（秘苑）保存完整的韓國傳統庭園，1997 年列入世界文化遺產。",highlights:["後苑導覽：芙蓉池、宙合樓、演慶堂","仁政殿與敦化門","秋天後苑楓紅層次分明","與北村、仁寺洞串聯一日遊"],tips:"後苑採導覽制、名額有限，建議提前線上預約中文場次；週一休館。",food:"安國站韓定食、北村傳統茶館",bestTime:"上午導覽場次，光線柔和",address:"首爾特別市鐘路區栗谷路99",openHours:"09:00–18:00（依季節調整，週一休）"},
+"gwangjang":{story:"1905 年開市，是韓國最早的常設市場之一，最初以布料與韓服聞名，如今以美食巷聞名國際，許多攤位傳承三代。",highlights:["綠豆煎餅現煎現吃","麻藥飯捲配芥末醬","生拌牛肉與活章魚挑戰","韓服、棉被與布料批發區"],tips:"用餐尖峰排隊久，建議 11 點前或下午 3 點後前往；多數攤位可刷卡，小額現金也備著。",food:"綠豆煎餅、麻藥飯捲、刀削麵、血腸",bestTime:"午餐前後或下午茶時段",address:"首爾特別市鐘路區昌慶宮路88",openHours:"約 09:00–23:00（美食巷至深夜，各攤不同）"},
+"starfield":{story:"2017 年開幕，位於江南 COEX Mall 中央，挑高 13 公尺的巨型書牆藏書約 7 萬冊，是把圖書館變成城市客廳的代表作。",highlights:["三座巨型書牆拍照打卡","免費座位看書喝咖啡","季節主題裝置與聖誕樹","與 COEX 水族館、奉恩寺串聯"],tips:"假日人潮多，想拍空景建議平日上午；書牆高處的書為裝飾，取閱請用低層書架。",food:"COEX Mall 美食街、江南咖啡廳",bestTime:"平日上午人最少",address:"首爾特別市江南區永東大路513 COEX Mall B1",openHours:"約 10:30–22:00"},
+"yeouido":{story:"漢江中的島嶼，是韓國國會與金融中心所在地，島上輪中路櫻花大道有約 1,800 棵櫻花樹，春天是首爾最盛大的賞櫻場地。",highlights:["春櫻大道與漢江夕陽","租腳踏車沿江騎行","野餐配炸雞啤酒的韓式浪漫","漢江遊覽船碼頭"],tips:"櫻花季人潮洶湧，建議平日清晨前往；野餐墊與食物可在汝矣渡口站便利商店一次買齊。",food:"漢江炸雞外送、汝矣島現代百貨美食街",bestTime:"櫻花季清晨或秋日傍晚",address:"首爾特別市永登浦區汝矣島漢江公園",openHours:"公園全天開放"},
+"jagalchi":{story:"韓戰後由漁婦（札嘎其阿珠媽）在港邊擺攤發展而成，是韓國最大的海鮮市場，建築外觀如海浪，七層樓集市場、餐廳與展望台於一身。",highlights:["一樓挑海鮮、二樓現煮現吃","帝王蟹、鮑魚、生魚片拼盤","頂樓展望台看釜山港","市場阿珠媽的豪邁叫賣聲"],tips:"先確認價格與料理費再下單；生食請選新鮮度高的攤位，腸胃敏感者以熟食為主。",food:"海鮮湯、生魚片、烤鰻魚、釜山魚糕湯",bestTime:"上午最新鮮，午餐時段最熱鬧",address:"釜山廣域市中區札嘎其海岸路52",openHours:"約 05:00–22:00（每月特定週二休）"},
+"taejongdae":{story:"影島最南端的海蝕台地，相傳新羅太宗武烈王曾在此射箭而得名，松林與懸崖構成釜山最原始的海岸風光。",highlights:["燈塔與神仙岩海蝕地形","Danubi 遊園列車環園","展望台遠眺對馬島（晴天）","海女村現撈海鮮"],tips:"步行環園約 1 小時多坡道，長輩建議搭遊園列車；海邊風大，帽子要固定好。",food:"海女村海鮮、影島咖啡廳",bestTime:"晴天上午，能見度最佳",address:"釜山廣域市影島區展望路24",openHours:"約 05:00–24:00（列車約 09:00–17:30）"},
+"songdo-skywalk":{story:"松島海水浴場是韓國第一座公營海水浴場（1913 年），2017 年海上纜車（釜山空中郵輪）開通，雲端散步路沿海岸延伸 365 公尺。",highlights:["海上纜車橫越海灣，透明底車廂","雲端散步路走在海面上","松島龍宮雲橋","夕陽與夜間纜車燈光"],tips:"纜車風大時可能停駛，出發前查公告；透明底車廂排隊較久，一般車廂視野同樣好。",food:"松島海邊貝類燒烤、南浦洞小吃",bestTime:"傍晚夕陽時段",address:"釜山廣域市西區松島海邊路171",openHours:"纜車約 09:00–21:00（依季節調整）"},
+"huinnyeoul":{story:"韓戰時期避難民在此依絕壁建屋，白色泡沫般的海浪拍打岸邊而得名「白淺灘」，近年文青咖啡廳進駐，成為影島最受歡迎的海景村落。",highlights:["沿海絕影海岸散步路","面海咖啡廳看夕陽","電影《辯護人》取景巷弄","彩繪階梯與海景展望台"],tips:"步道多階梯，穿好走的鞋；咖啡廳假日一位難求，建議平日下午前往。",food:"海景咖啡廳甜點、影島海鮮麵",bestTime:"黃昏夕陽時分",address:"釜山廣域市影島區瀛仙洞4街一帶",openHours:"全天開放（商家約 10:00–20:00）"},
+"hallasan":{story:"海拔 1,947 公尺，是韓國最高峰與濟州島的母山，山頂白鹿潭火口湖相傳有神仙騎白鹿遊玩，整座山列入聯合國教科文組織生物圈保護區。",highlights:["靈室步道奇岩與雲海","御里牧步道杜鵑花海（春）","城板岳、觀音寺登頂路線（需預約）","冬季霧淞雪景"],tips:"登頂路線需提前預約且有入山截止時間；天氣變化快，防風外套、水與行動糧必備。",food:"濟州黑豬肉、山腳蕨菜湯、柑橘汁",bestTime:"清晨入山，避開午後雲霧",address:"濟州特別自治道濟州市漢拏山一帶",openHours:"依步道與季節管制入山時間"},
+"udo":{story:"因形狀像臥牛而得名，是濟州最大的附屬島，島上以花生與珊瑚沙聞名，騎電動車環島一圈約 17 公里。",highlights:["牛島峰燈塔俯瞰全島","珊瑚沙灘（西濱白沙）碧綠海水","花生冰淇淋與花生馬格利","黑沙灘與海蝕洞"],tips:"渡輪需填乘船申報表並帶護照；電動車需國際駕照或租腳踏車，末班船時間務必確認。",food:"花生冰淇淋、海鮮麵、黑豬肉漢堡",bestTime:"上午上島，避開午后人潮",address:"濟州特別自治道濟州市牛島面",openHours:"渡輪約 07:30–18:30（依季節調整）"},
+"hyeopjae":{story:"濟州西岸的代表海灘，白色貝殼沙與翡翠色海水相映，對岸飛揚島近在咫尺，附近有翰林公園與熔岩洞窟。",highlights:["翡翠海水與飛揚島同框","夕陽沉入海平面的絕景","翰林公園與雙龍洞窟","海邊咖啡廳與衝浪體驗"],tips:"夏季游泳區有救生員，退潮時礁岩濕滑請小心；夕陽時間提前查好卡位。",food:"海邊咖啡廳、濟州海鮮拉麵、黑豬肉",bestTime:"傍晚夕陽，夏季白天玩水",address:"濟州特別自治道濟州市翰林邑翰林路329-10",openHours:"海灘全天，夏季游泳季有管制時段"},
+"daereungwon":{story:"慶州古墳群的核心，23 座新羅王族古墳散布在綠地中，天馬塚內部開放參觀，出土的金冠與天馬圖是新羅藝術的代表。",highlights:["天馬塚內部與金冠複製品","草丘與古樹的療癒風景","皇理團路文青街就在旁邊","瞻星台步行可達"],tips:"與皇理團路、瞻星台、東宮與月池可串成半日散步路線；園區遮蔭少，夏天注意防曬。",food:"皇理團路咖啡廳、慶州十元麵包、皇南麵包",bestTime:"上午或傍晚斜光最美",address:"慶尚北道慶州市啓林路9",openHours:"約 09:00–22:00（售票至 21:30）"},
+"donggung":{story:"新羅王宮的別宮與太子居所，月池（雁鴨池）建於 674 年文武王時期，池中三島與十二峰造景，展現新羅園林美學，出土大量精美文物。",highlights:["夜晚燈光倒映月池的絕景","臨海殿復原建築群","出土文物展示館","與瞻星台、大陵苑串聯夜遊"],tips:"務必在黃昏前入場，一次看白天、藍調與夜景三種面貌；夜間人多，拍照請勿用閃光燈影響他人。",food:"慶州韓定食、皇理團路晚餐",bestTime:"日落前 30 分鐘入場",address:"慶尚北道慶州市源花路102",openHours:"約 09:00–22:00（售票至 21:30）"},
+"nami":{story:"北漢江中的半月形島嶼，因《冬季戀歌》爆紅成為亞洲旅客朝聖地，島上自稱「南怡共和國」，有自己的護照與貨幣概念，水杉與銀杏大道四季皆美。",highlights:["水杉大道與銀杏林大道","冬季戀歌初吻雪人像","租腳踏車或搭小火車環島","高空滑索登島（Zip-wire）"],tips:"首爾出發建議搭 ITX 到加平站再轉公車；秋冬週末人潮洶湧，平日前往品質最好。",food:"島上春川炒雞排、加平松子麵包",bestTime:"清晨入島或平日",address:"江原特別自治道春川市南山面南怡島街1",openHours:"渡輪約 08:00–21:00（依季節調整）"},
+"seoraksan":{story:"韓國第三高峰（大青峰 1,708 公尺），奇岩峭壁被譽為「小金剛」，1970 年指定為國立公園，秋楓與冬雪是韓國山岳風景的極致。",highlights:["權金城纜車登高看奇岩","飛仙台與金剛窟步道","新興寺大佛與溪谷","秋天楓紅滿山（10 月中下旬）"],tips:"首爾搭高速巴士至束草約 2.5 小時；楓葉季纜車排隊可達數小時，務必清晨抵達。",food:"束草中央市場炸雞、阿爸村魷魚血腸、雪嶽山山菜拌飯",bestTime:"清晨入園，楓季避開週末",address:"江原特別自治道束草市雪嶽山路一帶",openHours:"依步道管制，纜車約 09:00–17:00"},
+"suncheonman":{story:"韓國代表性的沿岸濕地，5.4 平方公里蘆葦原與潮汐水道是黑面琵鷺等候鳥棲地，2013 年順天灣國際庭園博覽會讓這裡成為生態旅遊重鎮。",highlights:["龍山展望台 S 形水道夕陽","蘆葦原木棧道漫步","生態遊船看候鳥","順天灣國家庭園（另區）"],tips:"夕陽是精華，建議下午 3 點後入園走上展望台；蘆葦最美在 10–11 月，防蚊液必備。",food:"順天泥蚶定食、順天湯飯",bestTime:"傍晚夕陽前 2 小時入園",address:"全羅南道順天市順天灣街513-25",openHours:"約 08:00–日落（依季節調整）"},
+"everland":{story:"1976 年開園，是韓國規模最大的主題樂園，結合遊樂設施、野生動物園與四季花園，木造雲霄飛車 T Express 曾是世界最陡木造飛車。",highlights:["T Express 木造雲霄飛車","野生動物園與熊貓世界","四季花園：鬱金香、玫瑰、萬聖節","夜間燈光遊行與煙火"],tips:"下載官方 App 預約熱門設施（Smart Queue）；門票價格依日期浮動，提前線上購票較便宜。",food:"園內韓式炸雞、吉拿棒、龍仁周邊韓食",bestTime:"開園即入場，先玩熱門設施",address:"京畿道龍仁市處仁區愛寶樂園路199",openHours:"約 10:00–21:00（依日期調整）"},
+"gongsanseong":{story:"475 年百濟遷都熊津（今公州）後興建的王城，沿錦江而築，城牆融合土城與石城，2015 年與扶餘、益山遺跡一同列入世界文化遺產。",highlights:["錦江沿岸城牆步道","雙樹亭與公山亭展望","百濟文化節（秋季）","與武寧王陵、國立公州博物館串聯"],tips:"園區清幽、遊客不多，適合慢走；與扶餘可排一日百濟歷史之旅，交通以巴士或自駕為主。",food:"公州烤栗子、公州韓定食、錦江邊咖啡",bestTime:"上午或傍晚斜光",address:"忠清南道公州市錦城洞一帶",openHours:"約 09:00–18:00（依季節調整）"}
+};
+DEFAULT_SPOTS.forEach(s=>{Object.assign(s,EXTRA[s.id],DETAILS[s.id]||{}); s.published=true;});
 /* ---------- 資料層：預設資料 + 本機編輯覆蓋（後臺管理） ----------
    GitHub Pages 為靜態網站，後臺編輯存在 localStorage；
    匯出 JSON 交管理者寫回程式後發布，才會對所有訪客生效。 */
 const SPOTS_KEY="koreaTripPlanner.spots.v1";
 const LOG_KEY="koreaTripPlanner.adminLog.v1";
+const META_KEY="koreaTripPlanner.spotsMeta.v1";
+const DATA_VERSION=2; /* v2：32 景點＋詳情欄位（2026-12 內容擴充） */
+const OLD_DEFAULT_IDS=["gyeongbokgung","bukchon","myeongdong","namsan-tower","hongdae","insadong","dongdaemun","haeundae","gamcheon","bulguksa","seongsan","jeonju-hanok","suwon-hwaseong","songdo"];
+let upgradeNotice="";
 function cloneSpots(list){return JSON.parse(JSON.stringify(list));}
 function normalizeSpot(raw){
 const s=Object.assign({},raw||{});
@@ -71,14 +163,56 @@ s.env=["室內","戶外","混合"].includes(s.env)?s.env:"戶外";
 s.groups=Array.isArray(s.groups)?s.groups.map(String).filter(Boolean):[];
 s.transit=(s.transit===null||s.transit===undefined||s.transit==="")?null:Number(s.transit);
 s.published=s.published!==false;
+s.story=String(s.story||"");
+s.highlights=Array.isArray(s.highlights)?s.highlights.map(String).filter(Boolean):String(s.highlights||"").split(/\n+/).map(x=>x.trim()).filter(Boolean);
+s.tips=String(s.tips||"");
+s.food=String(s.food||"");
+s.bestTime=String(s.bestTime||"");
+s.address=String(s.address||"");
+s.openHours=String(s.openHours||"");
 return s;
 }
+function readMeta(){
+try{const m=JSON.parse(localStorage.getItem(META_KEY)||"null");
+if(m&&typeof m==="object")return m;}catch(e){}
+return null;
+}
+function writeMeta(meta){try{localStorage.setItem(META_KEY,JSON.stringify(meta));}catch(e){}}
+function hasUserEdits(list){
+/* 舊版資料若與原始 14 景點 id 集合相同、且操作紀錄無編輯類紀錄，視為未編輯 */
+try{
+const log=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");
+if(Array.isArray(log)&&log.some(x=>["編輯","新增","刪除","上架","下架","匯入"].includes(x.type)))return true;
+}catch(e){}
+const ids=list.map(x=>x.id).sort().join(",");
+return ids!==[...OLD_DEFAULT_IDS].sort().join(",");
+}
 function loadSpots(){
+let local=null;
 try{
 const raw=localStorage.getItem(SPOTS_KEY);
 if(raw){const list=JSON.parse(raw);
-if(Array.isArray(list)&&list.length) return list.map(normalizeSpot).filter(x=>x.id&&x.name);}
+if(Array.isArray(list)&&list.length)local=list.map(normalizeSpot).filter(x=>x.id&&x.name);}
 }catch(e){}
+const meta=readMeta();
+if(!meta||meta.version<DATA_VERSION){
+if(!local){
+writeMeta({version:DATA_VERSION,edited:false});
+return cloneSpots(DEFAULT_SPOTS);
+}
+if(!hasUserEdits(local)){
+/* 舊版未編輯：自動升級為新預設資料 */
+try{localStorage.removeItem(SPOTS_KEY);}catch(e){}
+writeMeta({version:DATA_VERSION,edited:false,upgradedFrom:meta?meta.version:1});
+upgradeNotice="景點資料已自動升級為新版 "+DEFAULT_SPOTS.length+" 個景點（含詳情欄位）。";
+return cloneSpots(DEFAULT_SPOTS);
+}
+/* 有使用者編輯：保留編輯並提示 */
+writeMeta({version:DATA_VERSION,edited:true,pendingUpgrade:true});
+upgradeNotice="偵測到你先前在本機編輯過景點資料，已保留你的編輯；網站預設資料已更新為 "+DEFAULT_SPOTS.length+" 個景點，如需取得新內容請使用下方「還原原始景點」（會清除本機編輯）或先匯出 JSON 備份。";
+return local;
+}
+if(local)return local;
 return cloneSpots(DEFAULT_SPOTS);
 }
 let SPOTS=loadSpots();
@@ -94,7 +228,14 @@ ALL_REGIONS=[...new Set(SPOTS.map(s=>s.region))];
 ALL_THEMES=[...new Set(SPOTS.map(s=>s.theme))];
 }
 refreshDimensions();
-function saveSpots(){try{localStorage.setItem(SPOTS_KEY,JSON.stringify(SPOTS));}catch(e){}}
+function saveSpots(edited){
+try{localStorage.setItem(SPOTS_KEY,JSON.stringify(SPOTS));}catch(e){}
+const meta=readMeta()||{version:DATA_VERSION};
+meta.version=DATA_VERSION;
+meta.edited=edited!==false;
+if(edited===false)delete meta.pendingUpgrade;
+writeMeta(meta);
+}
 function esc(v){return String(v===null||v===undefined?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 const $ = sel => document.querySelector(sel);
 const fmtKRW = n => "₩" + Math.round(n).toLocaleString("ko-KR");
@@ -131,8 +272,8 @@ const HOUR_BUCKETS=[
 {id:"half",label:"2–3 小時",test:s=>s.hours>2&&s.hours<=3},
 {id:"long",label:">3 小時",test:s=>s.hours>3}
 ];
-const REGION_COLORS={"首爾":"#e63b4e","釜山":"#0e9594","慶州":"#f2a03d","濟州":"#2b5ea7","全州":"#7b5ea7","水原":"#4c956c","仁川":"#5b8e7d"};
-const THEME_COLORS={"歷史古蹟":"#b5651d","購物美食":"#e63b4e","城市夜景":"#2b5ea7","文化藝術":"#7b5ea7","自然風光":"#0e9594"};
+const REGION_COLORS={"首爾":"#e63b4e","釜山":"#0e9594","慶州":"#f2a03d","濟州":"#2b5ea7","全州":"#7b5ea7","水原":"#4c956c","仁川":"#5b8e7d","江原道":"#3a7ca5","京畿道":"#d1495b","全羅南道":"#6a994e","忠清南道":"#9c6644"};
+const THEME_COLORS={"歷史古蹟":"#b5651d","購物美食":"#e63b4e","城市夜景":"#2b5ea7","文化藝術":"#7b5ea7","自然風光":"#0e9594","主題樂園":"#ef476f"};
 const FALLBACK_COLORS=["#e63b4e","#0e9594","#f2a03d","#2b5ea7","#7b5ea7","#4c956c","#b5651d","#5b8e7d"];
 function paletteColor(map,key){if(map[key])return map[key];
 let h=0;for(const c of String(key))h=(h*31+c.charCodeAt(0))>>>0;
@@ -149,7 +290,7 @@ if(except!=="group"&&filters.group.size&&!s.groups.some(g=>filters.group.has(g))
 if(except!=="budget"&&filters.budget.size&&!BUDGETS.some(b=>filters.budget.has(b.id)&&b.test(s)))return false;
 if(except!=="hours"&&filters.hours.size&&!HOUR_BUCKETS.some(b=>filters.hours.has(b.id)&&b.test(s)))return false;
 if(except!=="month"&&filters.month&&!s.months.includes(filters.month))return false;
-if(filters.search&&!(s.name+s.ko+s.region+s.theme+s.env+s.groups.join("")+s.desc).toLowerCase().includes(filters.search))return false;
+if(filters.search&&!(s.name+s.ko+s.region+s.theme+s.env+s.groups.join("")+s.desc+(s.story||"")+(s.food||"")+(s.address||"")+(s.highlights||[]).join("")).toLowerCase().includes(filters.search))return false;
 return true;
 }
 const filtered=(except)=>publishedSpots().filter(s=>passes(s,except));
@@ -269,7 +410,7 @@ const base=publishedSpots().filter(s=>passes(s,"region")&&passes(s,"theme")&&
 (!filters.budget.size||BUDGETS.some(b=>filters.budget.has(b.id)&&b.test(s)))&&
 (!filters.hours.size||HOUR_BUCKETS.some(b=>filters.hours.has(b.id)&&b.test(s)))&&
 (!filters.month||s.months.includes(filters.month))&&
-(!filters.search||(s.name+s.ko+s.region+s.theme+s.desc).toLowerCase().includes(filters.search)));
+(!filters.search||(s.name+s.ko+s.region+s.theme+s.desc+(s.story||"")+(s.food||"")).toLowerCase().includes(filters.search)));
 const cell=(r,t)=>base.filter(s=>s.region===r&&s.theme===t).length;
 const max=Math.max(1,...REGIONS.flatMap(r=>THEMES.map(t=>cell(r,t))));
 let html=`<table class="heat-table"><thead><tr><th>地區＼主題</th>${THEMES.map(t=>`<th>${t}</th>`).join("")}<th>小計</th></tr></thead><tbody>`;
@@ -378,7 +519,8 @@ return `
 </dl>
 <div class="spot-foot">
 <div class="spot-price">${s.cost>0?fmtKRW(s.cost):"免費"}<small>${esc(s.costLabel)}，僅供參考</small></div>
-<button class="btn btn-primary btn-small ${inPlan(s.id)?"btn-added":""}" data-add="${esc(s.id)}">${inPlan(s.id)?"✓ 已加入":"＋ 加入行程"}</button>
+<span class="spot-actions"><button class="btn btn-outline-dark btn-small" data-detail="${esc(s.id)}">看詳情</button>
+<button class="btn btn-primary btn-small ${inPlan(s.id)?"btn-added":""}" data-add="${esc(s.id)}">${inPlan(s.id)?"✓ 已加入":"＋ 加入行程"}</button></span>
 </div>
 </div>
 </article>`;
@@ -403,6 +545,44 @@ renderBudgetChart();
 renderInsights(list);
 renderSpots(list);
 }
+
+/* ---------- 景點詳情彈窗 ---------- */
+function openSpotDetail(id){
+const s=spotById[id]; if(!s)return false;
+const modal=$("#spotModal"); if(!modal)return false;
+$("#modalContent").innerHTML=`
+<div class="modal-photo"><img src="${esc(s.img)}" alt="${esc(s.name)}真實照片">
+<div class="spot-tags"><span>${esc(s.region)}</span><span>${esc(s.theme)}</span><span>${esc(s.env)}</span></div></div>
+<div class="modal-body">
+<h3>${esc(s.name)}<span class="ko">${esc(s.ko)}</span></h3>
+<p class="modal-desc">${esc(s.desc)}</p>
+${s.story?`<h4>📖 歷史與故事</h4><p>${esc(s.story)}</p>`:""}
+${s.highlights&&s.highlights.length?`<h4>✨ 必看亮點</h4><ul class="modal-highlights">${s.highlights.map(h=>`<li>${esc(h)}</li>`).join("")}</ul>`:""}
+${s.tips?`<h4>💡 參觀小撇步</h4><p>${esc(s.tips)}</p>`:""}
+${s.food?`<h4>🍜 周邊美食</h4><p>${esc(s.food)}</p>`:""}
+<dl class="spot-meta modal-meta">
+<div><dt>建議停留</dt><dd>約 ${s.hours} 小時</dd></div>
+<div><dt>門票</dt><dd>${esc(s.costLabel)}</dd></div>
+<div><dt>最佳季節</dt><dd>${esc(s.season)}</dd></div>
+<div><dt>建議時段</dt><dd>${esc(s.bestTime||"—")}</dd></div>
+<div><dt>開放時間</dt><dd>${esc(s.openHours||"—")}</dd></div>
+<div><dt>熱門度</dt><dd>${s.pop===null?"—":s.pop+" / 100"}</dd></div>
+<div style="grid-column:1/-1"><dt>地址／所在區</dt><dd>${esc(s.address||s.region)}</dd></div>
+<div style="grid-column:1/-1"><dt>交通方式</dt><dd>${esc(s.transport)}</dd></div>
+</dl>
+<div class="modal-actions">
+<button class="btn btn-primary" data-add="${esc(s.id)}">${inPlan(s.id)?"✓ 已在行程中":"＋ 加入行程"}</button>
+<button class="btn btn-outline-dark" data-modal-close type="button">關閉</button>
+</div>
+</div>`;
+modal.hidden=false;
+if(document.body&&document.body.classList)document.body.classList.add("modal-open");
+return true;
+}
+function closeSpotDetail(){
+const modal=$("#spotModal"); if(modal)modal.hidden=true;
+if(document.body&&document.body.classList)document.body.classList.remove("modal-open");
+}
 /* ---------- 推薦路線 ---------- */
 function renderRoutes(){
 $("#routeGrid").innerHTML=ROUTES.map(r=>`
@@ -411,7 +591,8 @@ $("#routeGrid").innerHTML=ROUTES.map(r=>`
 <div class="route-body">
 <span class="route-days">${r.days} 天路線</span>
 <h3>${r.title}</h3><p>${r.desc}</p>
-<ul class="route-list">${r.plan.map((day,i)=>`<li>第 ${i+1} 天：${day.map(id=>spotById[id]?spotById[id].name:id).join(" → ")}</li>`).join("")}</ul>
+<div class="route-meta">${r.audience?`<span>👥 ${esc(r.audience)}</span>`:""}${r.budget?`<span>💰 ${esc(r.budget)}</span>`:""}</div>
+<ul class="route-list">${r.plan.map((day,i)=>`<li>第 ${i+1} 天：${day.map(id=>spotById[id]?spotById[id].name:id).join(" → ")}${r.dayNotes&&r.dayNotes[i]?`<span class="route-note">${esc(r.dayNotes[i])}</span>`:""}</li>`).join("")}</ul>
 <button class="btn btn-primary" data-route="${r.id}">一鍵載入這條路線</button>
 </div>
 </article>`).join("");
@@ -545,6 +726,7 @@ function renderFront(){
 const pub=publishedSpots();
 $("#heroSpotCount").textContent=pub.length;
 $("#heroRegionCount").textContent=REGIONS.length;
+const rc=$("#heroRouteCount"); if(rc)rc.textContent=ROUTES.length;
 const hot=pub.filter(s=>s.hot).sort((a,b)=>(b.pop||0)-(a.pop||0));
 const hotList=(hot.length?hot:[...pub].sort((a,b)=>(b.pop||0)-(a.pop||0))).slice(0,6);
 $("#hotGrid").innerHTML=hotList.map(s=>`
@@ -567,7 +749,7 @@ function frontFiltered(){
 return publishedSpots().filter(s=>
 (frontFilters.region==="all"||s.region===frontFilters.region)&&
 (frontFilters.theme==="all"||s.theme===frontFilters.theme)&&
-(!frontFilters.search||(s.name+s.ko+s.region+s.theme+s.env+s.groups.join("")+s.desc).toLowerCase().includes(frontFilters.search))
+(!frontFilters.search||(s.name+s.ko+s.region+s.theme+s.env+s.groups.join("")+s.desc+(s.story||"")+(s.food||"")+(s.address||"")+(s.highlights||[]).join("")).toLowerCase().includes(frontFilters.search))
 ).sort(SORTERS[frontFilters.sort]||SORTERS.pop);
 }
 function renderFrontSpots(){
@@ -603,7 +785,14 @@ const FIELD_CHECKS=[
 {key:"months",label:"適合月份",test:s=>s.months.length>0},
 {key:"transit",label:"交通便利度",test:s=>s.transit!==null&&s.transit>=1&&s.transit<=5},
 {key:"transport",label:"交通方式",test:s=>!!s.transport},
-{key:"season",label:"最佳季節",test:s=>!!s.season}
+{key:"season",label:"最佳季節",test:s=>!!s.season},
+{key:"story",label:"歷史故事",test:s=>(s.story||"").length>=20},
+{key:"highlights",label:"必看亮點",test:s=>(s.highlights||[]).length>=3},
+{key:"tips",label:"參觀撇步",test:s=>(s.tips||"").length>=10},
+{key:"food",label:"周邊美食",test:s=>!!s.food},
+{key:"bestTime",label:"建議時段",test:s=>!!s.bestTime},
+{key:"address",label:"地址",test:s=>!!s.address},
+{key:"openHours",label:"開放時間",test:s=>!!s.openHours}
 ];
 function completenessStats(){
 return FIELD_CHECKS.map(f=>{
@@ -632,6 +821,12 @@ if(!s.theme||s.theme==="未分類")list.push("缺主題");
 if(s.transit===null||s.transit<1||s.transit>5)list.push("交通便利度未填或異常");
 if(!s.months.length)list.push("缺適合月份");
 if(!s.groups.length)list.push("缺適合族群");
+if((s.story||"").length<20)list.push("缺歷史故事或太短");
+if((s.highlights||[]).length<3)list.push("必看亮點少於 3 點");
+if((s.tips||"").length<10)list.push("缺參觀小撇步");
+if(!s.food)list.push("缺周邊美食");
+if(!s.address)list.push("缺地址");
+if(!s.openHours)list.push("缺開放時間");
 if(seenId.has(s.id))list.push("景點 id 重複");
 if(seenName.has(s.name))list.push("景點名稱重複");
 seenId.add(s.id);seenName.add(s.name);
@@ -657,7 +852,7 @@ let list=SPOTS.filter(s=>
 (!adminFilters.price||BUDGETS.some(b=>b.id===adminFilters.price&&b.test(s)))&&
 (!check||!check.test(s))&&
 (adminFilters.status==="all"||(adminFilters.status==="published")===s.published)&&
-(!adminFilters.search||(s.name+s.ko+s.region+s.theme+s.desc).toLowerCase().includes(adminFilters.search))
+(!adminFilters.search||(s.name+s.ko+s.region+s.theme+s.desc+(s.story||"")+(s.food||"")).toLowerCase().includes(adminFilters.search))
 );
 const k=adminSort.key,dir=adminSort.dir;
 list.sort((a,b)=>{
@@ -752,6 +947,8 @@ return `<li><span class="log-time">${esc(when)}</span><span class="log-type">${e
 }).join(""):`<li class="log-empty">尚無操作紀錄。編輯、新增、刪除或上下架景點後會記錄在這裡。</li>`;
 }
 function renderAdmin(){
+const notice=$("#adminUpgradeNotice");
+if(notice){notice.hidden=!upgradeNotice;notice.textContent=upgradeNotice;}
 renderAdminKPIs(); renderAdminCharts(); renderAdminQuality(); renderAdminTable(); renderAdminLog();
 $("#regionList").innerHTML=ALL_REGIONS.map(r=>`<option value="${esc(r)}">`).join("");
 $("#themeList").innerHTML=ALL_THEMES.map(t=>`<option value="${esc(t)}">`).join("");
@@ -802,14 +999,14 @@ toast(`「${s.name}」已${s.published?"上架":"下架"}`);
 return true;
 }
 function resetSpots(){
-if(!confirm("確定要還原為原始 14 個景點嗎？目前本機編輯（新增/修改/刪除）將被清除。"))return false;
+if(!confirm("確定要還原為原始 "+DEFAULT_SPOTS.length+" 個景點嗎？目前本機編輯（新增/修改/刪除）將被清除。"))return false;
 SPOTS=cloneSpots(DEFAULT_SPOTS);
-saveSpots(); logAction("還原","還原為原始 14 個景點資料"); renderAll();
-toast("已還原原始 14 個景點");
+saveSpots(false); upgradeNotice=""; logAction("還原","還原為原始 "+DEFAULT_SPOTS.length+" 個景點資料"); renderAll();
+toast("已還原原始 "+DEFAULT_SPOTS.length+" 個景點");
 return true;
 }
 function exportData(){
-return {site:"korea-trip-planner",version:1,exportedAt:new Date().toISOString(),
+return {site:"korea-trip-planner",version:2,exportedAt:new Date().toISOString(),
 count:SPOTS.length,spots:cloneSpots(SPOTS)};
 }
 function downloadExport(){
@@ -858,6 +1055,13 @@ $("#f-transport").value=s?s.transport:"";
 $("#f-season").value=s?s.season:"";
 $("#f-months").value=s?s.months.join(","):"";
 $("#f-groups").value=s?s.groups.join(","):"";
+$("#f-story").value=s?s.story:"";
+$("#f-highlights").value=s?(s.highlights||[]).join("\n"):"";
+$("#f-tips").value=s?s.tips:"";
+$("#f-food").value=s?s.food:"";
+$("#f-bestTime").value=s?s.bestTime:"";
+$("#f-address").value=s?s.address:"";
+$("#f-openHours").value=s?s.openHours:"";
 $("#f-hot").checked=s?!!s.hot:false;
 $("#f-published").checked=s?s.published!==false:true;
 $("#adminEditor").hidden=false;
@@ -884,13 +1088,20 @@ transport:$("#f-transport").value.trim(),
 season:$("#f-season").value.trim(),
 months:parseList($("#f-months").value).map(Number),
 groups:parseList($("#f-groups").value),
+story:$("#f-story").value.trim(),
+highlights:$("#f-highlights").value.split(/\n+/).map(x=>x.trim()).filter(Boolean),
+tips:$("#f-tips").value.trim(),
+food:$("#f-food").value.trim(),
+bestTime:$("#f-bestTime").value.trim(),
+address:$("#f-address").value.trim(),
+openHours:$("#f-openHours").value.trim(),
 hot:$("#f-hot").checked,
 published:$("#f-published").checked
 };
 }
 /* ================= 三檢視路由 ================= */
 let currentView="home";
-const ANCHOR_VIEW={home:"home",hot:"home","explore-front":"home",routes:"home",planner:"home",tips:"home",
+const ANCHOR_VIEW={home:"home",hot:"home","explore-front":"home",routes:"home",planner:"home",tips:"home",food:"home",seasons:"home",guide:"home",faq:"home",
 dashboard:"dashboard",explore:"dashboard",admin:"admin"};
 function showView(view,anchorId){
 currentView=["home","dashboard","admin"].includes(view)?view:"home";
@@ -946,7 +1157,11 @@ if(filters.region.has(r)&&filters.theme.has(t)&&filters.region.size===1&&filters
 filters.region.delete(r);filters.theme.delete(t);
 }else{filters.region=new Set([r]);filters.theme=new Set([t]);}
 renderDashboard();return;}
-const add=e.target.closest("[data-add]"); if(add) return addSpot(add.dataset.add);
+const detailBtn=e.target.closest("[data-detail]");
+if(detailBtn)return openSpotDetail(detailBtn.dataset.detail);
+const modalClose=e.target.closest("[data-modal-close]");
+if(modalClose)return closeSpotDetail();
+const add=e.target.closest("[data-add]"); if(add){addSpot(add.dataset.add);return;}
 const route=e.target.closest("[data-route]"); if(route) return loadRoute(route.dataset.route);
 const mv=e.target.closest("[data-move]");
 if(mv){const[d,i,dir]=mv.dataset.move.split(":").map(Number);const list=state.plan[d],j=i+dir;
@@ -964,6 +1179,7 @@ if(go){const id=go.dataset.goto;const el=document.getElementById("spot-"+id);
 if(el){el.scrollIntoView({behavior:"smooth",block:"center"});
 el.style.outline="3px solid var(--coral)"; setTimeout(()=>el.style.outline="",1800);}}
 });
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSpotDetail();});
 $("#clearFilters").addEventListener("click",clearFilters);
 $("#searchInput").addEventListener("input",e=>{filters.search=e.target.value.trim().toLowerCase();renderDashboard();});
 $("#sortSelect").addEventListener("change",e=>{filters.sort=e.target.value;refreshSpots();});
