@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>韓國旅遊行程規劃｜首爾・釜山・濟州熱門景點自由行攻略</title>
-<meta name="description" content="為台灣旅客設計的韓國自由行網站：14 個韓國知名景點真實照片、地區與主題篩選、3/5/7 天推薦路線，以及可拖放排序、估算費用的免費行程規劃器，輕鬆排好首爾、釜山、慶州、濟州之旅。">
-<meta name="keywords" content="韓國旅遊,韓國自由行,首爾景點,釜山景點,濟州島,景福宮,行程規劃,韓國行程">
+<title>韓國旅遊儀表板｜景點交叉分析與行程規劃｜首爾・釜山・濟州</title>
+<meta name="description" content="為台灣旅客設計的韓國自由行儀表板：14 個韓國知名景點真實照片，以地區、主題、月份、預算、停留時數、適合族群交叉篩選分析，圖表即時連動，再把景點排進 1–10 天行程規劃器估算費用。">
+<meta name="keywords" content="韓國旅遊,韓國自由行,首爾景點,釜山景點,濟州島,景福宮,行程規劃,韓國行程,旅遊儀表板">
 <meta property="og:type" content="website">
-<meta property="og:title" content="韓國旅遊行程規劃｜把喜歡的景點，排成你的韓國之旅">
-<meta property="og:description" content="14 個韓國知名景點、推薦路線與免費行程規劃器，為台灣旅客設計的韓國自由行攻略。">
+<meta property="og:title" content="韓國旅遊儀表板｜用數據挑景點，排成你的韓國之旅">
+<meta property="og:description" content="14 個韓國知名景點交叉分析儀表板：多維篩選、圖表連動、自動洞察與免費行程規劃器，為台灣旅客設計。">
 <meta property="og:image" content="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Front_view_of_the_Imperial_Throne_Hall_Geunjeongjeon_at_Gyeongbokgung_Palace_with_blue_sky_in_Seoul.jpg/1280px-Front_view_of_the_Imperial_Throne_Hall_Geunjeongjeon_at_Gyeongbokgung_Palace_with_blue_sky_in_Seoul.jpg">
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
@@ -17,68 +17,111 @@
 </head>
 <body>
 <header class="site-header" id="top">
-  <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span><span>韓國漫遊<small>KOREA TRIP PLANNER</small></span></a>
+  <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span><span>韓國漫遊<small>KOREA TRIP DASHBOARD</small></span></a>
   <nav class="main-nav" aria-label="主要導覽">
-    <a href="#hot">熱門景點</a><a href="#explore">景點探索</a><a href="#routes">推薦路線</a><a href="#planner">行程規劃</a><a href="#tips">旅遊提醒</a>
+    <a href="#dashboard">分析儀表板</a><a href="#explore">景點清單</a><a href="#routes">推薦路線</a><a href="#planner">行程規劃</a><a href="#tips">旅遊提醒</a>
   </nav>
   <a class="btn btn-small btn-primary nav-cta" href="#planner">開始規劃</a>
 </header>
 
-<section class="hero">
+<section class="hero hero-compact">
   <div class="hero-bg" role="img" aria-label="首爾景福宮勤政殿"></div>
   <div class="hero-overlay"></div>
   <div class="hero-content">
-    <p class="eyebrow">TAIWAN → KOREA ・ 自由行專屬</p>
-    <h1>把喜歡的景點，<br>排成你的韓國之旅</h1>
-    <p class="hero-sub">從首爾古宮、釜山海灘到濟州火山島，14 個必訪景點一次看懂。挑景點、排天數、估費用，十分鐘完成專屬行程。</p>
+    <p class="eyebrow">TAIWAN → KOREA ・ 自由行數據儀表板</p>
+    <h1>用數據挑景點，<br>排成你的韓國之旅</h1>
+    <p class="hero-sub">14 個必訪景點，依地區、主題、月份、預算與適合族群交叉分析。點任何圖表就能篩選，所有指標即時連動，挑好直接排進行程。</p>
     <div class="hero-actions">
-      <a class="btn btn-primary btn-large" href="#planner">免費規劃我的行程</a>
-      <a class="btn btn-ghost btn-large" href="#explore">先逛熱門景點</a>
+      <a class="btn btn-primary btn-large" href="#dashboard">開啟分析儀表板</a>
+      <a class="btn btn-ghost btn-large" href="#routes">看 3／5／7 天推薦路線</a>
     </div>
-    <ul class="hero-stats">
-      <li><strong>14</strong><span>精選景點</span></li>
-      <li><strong>7</strong><span>城市地區</span></li>
-      <li><strong>3</strong><span>推薦路線</span></li>
-      <li><strong>0 元</strong><span>規劃工具</span></li>
-    </ul>
   </div>
 </section>
 
 <main>
-<section class="section" id="hot">
+<!-- ============ 儀表板 ============ -->
+<section class="section dashboard" id="dashboard">
   <div class="section-head">
-    <p class="eyebrow dark">MUST VISIT</p>
-    <h2>本季熱門景點</h2>
-    <p>台灣旅客第一次去韓國，最不能錯過的六個經典畫面。</p>
+    <p class="eyebrow dark">DASHBOARD ・ CROSSFILTER</p>
+    <h2>韓國景點分析儀表板</h2>
+    <p>多維交叉篩選：任一條件改變，KPI、圖表、景點清單與洞察同步更新。圖表本身也可點選篩選，再點一次取消（各圖表保留自身維度的完整分布，方便比較）。</p>
   </div>
-  <div class="hot-grid" id="hotGrid"></div>
+
+  <div class="kpi-grid" id="kpiGrid" aria-live="polite"></div>
+
+  <div class="dash-panel filter-panel">
+    <div class="panel-head">
+      <h3>交叉篩選器</h3>
+      <button class="btn btn-small btn-clear" id="clearFilters" type="button">清除全部篩選</button>
+    </div>
+    <div class="filter-groups" id="filterGroups"></div>
+    <div class="filter-row">
+      <label class="search-box">關鍵字搜尋
+        <input type="search" id="searchInput" placeholder="搜尋景點、城市、韓文名…">
+      </label>
+      <label>景點排序
+        <select id="sortSelect">
+          <option value="pop">熱門度高 → 低</option>
+          <option value="costAsc">門票低 → 高</option>
+          <option value="costDesc">門票高 → 低</option>
+          <option value="hoursAsc">停留短 → 長</option>
+          <option value="hoursDesc">停留長 → 短</option>
+          <option value="transit">交通便利度高 → 低</option>
+        </select>
+      </label>
+      <label>加入行程至
+        <select id="targetDay"></select>
+      </label>
+    </div>
+    <p class="active-filters" id="activeFilters" aria-live="polite"></p>
+  </div>
+
+  <div class="chart-grid">
+    <div class="dash-panel chart-panel">
+      <h3>各地區景點數</h3><p class="chart-note">點長條篩選地區</p>
+      <div id="chartRegion"></div>
+    </div>
+    <div class="dash-panel chart-panel">
+      <h3>主題分布</h3><p class="chart-note">點扇區或圖例篩選主題</p>
+      <div id="chartTheme"></div>
+    </div>
+    <div class="dash-panel chart-panel chart-wide">
+      <h3>地區 × 主題交叉矩陣</h3><p class="chart-note">格子數字＝景點數，顏色越深越多；點格子同時篩選地區＋主題</p>
+      <div id="chartMatrix" class="table-scroll"></div>
+    </div>
+    <div class="dash-panel chart-panel chart-wide">
+      <h3>門票費用 × 停留時數</h3><p class="chart-note">圓圈大小＝熱門度，顏色＝地區；滑鼠停留看景點，點圓圈跳到景點卡</p>
+      <div id="chartScatter"></div>
+    </div>
+    <div class="dash-panel chart-panel chart-wide">
+      <h3>季節熱力圖（地區 × 月份）</h3><p class="chart-note">顏色越深＝該月適合的景點越多；點格子篩選月份</p>
+      <div id="chartSeason" class="table-scroll"></div>
+    </div>
+    <div class="dash-panel chart-panel">
+      <h3>預算分布（門票區間）</h3><p class="chart-note">點長條篩選預算區間</p>
+      <div id="chartBudget"></div>
+    </div>
+    <div class="dash-panel chart-panel insights-panel">
+      <h3>自動洞察</h3><p class="chart-note">依目前篩選結果即時產生</p>
+      <ul class="insights" id="insights"></ul>
+    </div>
+  </div>
+  <p class="dash-disclaimer">熱門度、交通便利度、適合月份與族群為編輯概估評分，門票與停留時數為概估參考，出發前請查官方資訊。</p>
 </section>
 
+<!-- ============ 景點清單 ============ -->
 <section class="section section-alt" id="explore">
   <div class="section-head">
-    <p class="eyebrow dark">EXPLORE</p>
-    <h2>景點探索</h2>
-    <p>依地區、主題或關鍵字篩選，找到適合你的下一站，點「加入行程」就能排進規劃器。</p>
-  </div>
-  <div class="filters" role="search">
-    <label>地區
-      <select id="regionFilter"><option value="">全部地區</option></select>
-    </label>
-    <label>主題
-      <select id="themeFilter"><option value="">全部主題</option></select>
-    </label>
-    <label class="search-box">關鍵字
-      <input type="search" id="searchInput" placeholder="搜尋景點、城市、韓文名…">
-    </label>
-    <label>加入至
-      <select id="targetDay"></select>
-    </label>
+    <p class="eyebrow dark">FILTERED SPOTS</p>
+    <h2>景點清單</h2>
+    <p>與上方儀表板連動的篩選結果，可排序、點「加入行程」排進規劃器。</p>
   </div>
   <p class="result-count" id="resultCount" aria-live="polite"></p>
   <div class="spot-grid" id="spotGrid"></div>
-  <p class="empty-state" id="emptyState" hidden>找不到符合的景點，換個關鍵字或清除篩選試試。</p>
+  <p class="empty-state" id="emptyState" hidden>找不到符合的景點，試著放寬條件或清除全部篩選。</p>
 </section>
 
+<!-- ============ 推薦路線 ============ -->
 <section class="section" id="routes">
   <div class="section-head">
     <p class="eyebrow dark">RECOMMENDED ROUTES</p>
@@ -88,6 +131,7 @@
   <div class="route-grid" id="routeGrid"></div>
 </section>
 
+<!-- ============ 行程規劃器 ============ -->
 <section class="section section-planner" id="planner">
   <div class="section-head light">
     <p class="eyebrow">TRIP PLANNER</p>
@@ -105,10 +149,17 @@
       <button class="btn btn-danger-ghost" id="clearBtn" type="button">清空行程</button>
     </div>
   </div>
+  <div class="dash-panel planner-analysis">
+    <h3>行程分析</h3>
+    <div class="kpi-grid kpi-grid-dark" id="plannerKpis"></div>
+    <p class="chart-note light-note">每日門票費用（紅）與停留時數（綠）</p>
+    <div id="plannerChart"></div>
+  </div>
   <div class="days-grid" id="daysGrid"></div>
   <p class="planner-note">費用為景點門票概估（韓元），不含交通、住宿與餐飲，僅供預算參考，出發前請查官方資訊。</p>
 </section>
 
+<!-- ============ 旅遊提醒 ============ -->
 <section class="section" id="tips">
   <div class="section-head">
     <p class="eyebrow dark">TRAVEL TIPS</p>
@@ -124,9 +175,9 @@
 </section>
 
 <section class="cta-band">
-  <h2>下一趟韓國之旅，從現在開始排</h2>
-  <p>不用註冊、不用付費，挑好景點就能帶著行程出發。</p>
-  <a class="btn btn-primary btn-large" href="#planner">開始規劃我的行程</a>
+  <h2>下一趟韓國之旅，從數據開始排</h2>
+  <p>不用註冊、不用付費，交叉分析挑好景點，就能帶著行程出發。</p>
+  <a class="btn btn-primary btn-large" href="#dashboard">回到分析儀表板</a>
 </section>
 </main>
 
