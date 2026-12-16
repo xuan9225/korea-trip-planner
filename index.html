@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>韓國旅遊行程規劃｜首爾・釜山・濟州熱門景點自由行攻略</title>
+<meta name="description" content="為台灣旅客設計的韓國自由行網站：14 個韓國知名景點真實照片、地區與主題篩選、3/5/7 天推薦路線，以及可拖放排序、估算費用的免費行程規劃器，輕鬆排好首爾、釜山、慶州、濟州之旅。">
+<meta name="keywords" content="韓國旅遊,韓國自由行,首爾景點,釜山景點,濟州島,景福宮,行程規劃,韓國行程">
+<meta property="og:type" content="website">
+<meta property="og:title" content="韓國旅遊行程規劃｜把喜歡的景點，排成你的韓國之旅">
+<meta property="og:description" content="14 個韓國知名景點、推薦路線與免費行程規劃器，為台灣旅客設計的韓國自由行攻略。">
+<meta property="og:image" content="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Front_view_of_the_Imperial_Throne_Hall_Geunjeongjeon_at_Gyeongbokgung_Palace_with_blue_sky_in_Seoul.jpg/1280px-Front_view_of_the_Imperial_Throne_Hall_Geunjeongjeon_at_Gyeongbokgung_Palace_with_blue_sky_in_Seoul.jpg">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23e63b4e'/%3E%3Cpath d='M4 50a46 46 0 0 0 92 0z' fill='%232b5ea7'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="site-header" id="top">
+  <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span><span>韓國漫遊<small>KOREA TRIP PLANNER</small></span></a>
+  <nav class="main-nav" aria-label="主要導覽">
+    <a href="#hot">熱門景點</a><a href="#explore">景點探索</a><a href="#routes">推薦路線</a><a href="#planner">行程規劃</a><a href="#tips">旅遊提醒</a>
+  </nav>
+  <a class="btn btn-small btn-primary nav-cta" href="#planner">開始規劃</a>
+</header>
+
+<section class="hero">
+  <div class="hero-bg" role="img" aria-label="首爾景福宮勤政殿"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="eyebrow">TAIWAN → KOREA ・ 自由行專屬</p>
+    <h1>把喜歡的景點，<br>排成你的韓國之旅</h1>
+    <p class="hero-sub">從首爾古宮、釜山海灘到濟州火山島，14 個必訪景點一次看懂。挑景點、排天數、估費用，十分鐘完成專屬行程。</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary btn-large" href="#planner">免費規劃我的行程</a>
+      <a class="btn btn-ghost btn-large" href="#explore">先逛熱門景點</a>
+    </div>
+    <ul class="hero-stats">
+      <li><strong>14</strong><span>精選景點</span></li>
+      <li><strong>7</strong><span>城市地區</span></li>
+      <li><strong>3</strong><span>推薦路線</span></li>
+      <li><strong>0 元</strong><span>規劃工具</span></li>
+    </ul>
+  </div>
+</section>
+
+<main>
+<section class="section" id="hot">
+  <div class="section-head">
+    <p class="eyebrow dark">MUST VISIT</p>
+    <h2>本季熱門景點</h2>
+    <p>台灣旅客第一次去韓國，最不能錯過的六個經典畫面。</p>
+  </div>
+  <div class="hot-grid" id="hotGrid"></div>
+</section>
+
+<section class="section section-alt" id="explore">
+  <div class="section-head">
+    <p class="eyebrow dark">EXPLORE</p>
+    <h2>景點探索</h2>
+    <p>依地區、主題或關鍵字篩選，找到適合你的下一站，點「加入行程」就能排進規劃器。</p>
+  </div>
+  <div class="filters" role="search">
+    <label>地區
+      <select id="regionFilter"><option value="">全部地區</option></select>
+    </label>
+    <label>主題
+      <select id="themeFilter"><option value="">全部主題</option></select>
+    </label>
+    <label class="search-box">關鍵字
+      <input type="search" id="searchInput" placeholder="搜尋景點、城市、韓文名…">
+    </label>
+    <label>加入至
+      <select id="targetDay"></select>
+    </label>
+  </div>
+  <p class="result-count" id="resultCount" aria-live="polite"></p>
+  <div class="spot-grid" id="spotGrid"></div>
+  <p class="empty-state" id="emptyState" hidden>找不到符合的景點，換個關鍵字或清除篩選試試。</p>
+</section>
+
+<section class="section" id="routes">
+  <div class="section-head">
+    <p class="eyebrow dark">RECOMMENDED ROUTES</p>
+    <h2>推薦路線</h2>
+    <p>沒時間從零開始？一鍵載入經典路線，再依你的步調微調。</p>
+  </div>
+  <div class="route-grid" id="routeGrid"></div>
+</section>
+
+<section class="section section-planner" id="planner">
+  <div class="section-head light">
+    <p class="eyebrow">TRIP PLANNER</p>
+    <h2>我的韓國行程規劃器</h2>
+    <p>選擇天數，把景點分配到每一天。行程會自動存在這台裝置，下次打開還在。</p>
+  </div>
+  <div class="planner-toolbar">
+    <label>旅遊天數
+      <select id="daysSelect"></select>
+    </label>
+    <div class="planner-summary" id="plannerSummary" aria-live="polite"></div>
+    <div class="planner-actions">
+      <button class="btn btn-light" id="exportBtn" type="button">下載行程文字檔</button>
+      <button class="btn btn-light" id="printBtn" type="button">列印行程</button>
+      <button class="btn btn-danger-ghost" id="clearBtn" type="button">清空行程</button>
+    </div>
+  </div>
+  <div class="days-grid" id="daysGrid"></div>
+  <p class="planner-note">費用為景點門票概估（韓元），不含交通、住宿與餐飲，僅供預算參考，出發前請查官方資訊。</p>
+</section>
+
+<section class="section" id="tips">
+  <div class="section-head">
+    <p class="eyebrow dark">TRAVEL TIPS</p>
+    <h2>出發前小提醒</h2>
+    <p>第一次韓國自由行，先把這四件事搞定，旅程順暢一半。</p>
+  </div>
+  <div class="tips-grid">
+    <article class="tip-card"><span class="tip-icon">🚇</span><h3>交通卡先買好</h3><p>抵達後在機場或便利商店買 T-money 交通卡，首爾、釜山地鐵與公車都能用，轉乘還有優惠，省去每次買票的麻煩。</p></article>
+    <article class="tip-card"><span class="tip-icon">🌸</span><h3>挑對季節最划算</h3><p>3–4 月賞櫻、10–11 月楓紅是熱門旺季，機票住宿要早訂；想避開人潮與高價，5 月與 9 月天氣舒適、CP 值最高。</p></article>
+    <article class="tip-card"><span class="tip-icon">💳</span><h3>預算這樣抓</h3><p>不含機票住宿，市區自由行每日餐飲交通約抓 6–10 萬韓元；景點門票多數免費或數千韓元，購物另外編列才不會爆表。</p></article>
+    <article class="tip-card"><span class="tip-icon">📱</span><h3>地圖與翻譯先裝好</h3><p>韓國當地以 Naver Map 導航最準，搭配 Papago 翻譯看菜單與站名；出發前先把景點韓文名存好，給司機看最方便。</p></article>
+  </div>
+</section>
+
+<section class="cta-band">
+  <h2>下一趟韓國之旅，從現在開始排</h2>
+  <p>不用註冊、不用付費，挑好景點就能帶著行程出發。</p>
+  <a class="btn btn-primary btn-large" href="#planner">開始規劃我的行程</a>
+</section>
+</main>
+
+<footer class="site-footer">
+  <p><strong>韓國漫遊 Korea Trip Planner</strong> — 為台灣旅客設計的韓國自由行規劃網站。</p>
+  <p>景點照片為 Wikimedia Commons 自由授權真實照片，來源、作者與授權詳見 <a href="CREDITS.md">CREDITS.md</a>。門票與交通資訊僅供參考，出發前請查官方公告。</p>
+  <p class="footer-small">© 2026 Korea Trip Planner</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
